@@ -349,28 +349,28 @@
 	transform-origin: left center;
 	animation: rhino-bar-grow 420ms var(--rhino-ease-out) both;
 }
-.allocation span:nth-child(2) {
+.allocation span:where(:nth-child(2)) {
 	animation-delay: 50ms;
 }
-.allocation span:nth-child(3) {
+.allocation span:where(:nth-child(3)) {
 	animation-delay: 100ms;
 }
-.allocation span:nth-child(4) {
+.allocation span:where(:nth-child(4)) {
 	animation-delay: 150ms;
 }
-.allocation span[data-kind="preparation"] {
+.allocation span:where([data-kind="preparation"]) {
 	background: hsl(192 72% 38%);
 	opacity: 0.72;
 }
-.allocation span[data-kind="strength"] {
+.allocation span:where([data-kind="strength"]) {
 	background: var(--rhino-blue);
 	opacity: 0.95;
 }
-.allocation span[data-kind="cardio"] {
+.allocation span:where([data-kind="cardio"]) {
 	background: hsl(var(--basalt-chart-1, 202 78% 42%));
 	opacity: 0.85;
 }
-.allocation span[data-kind="recovery"] {
+.allocation span:where([data-kind="recovery"]) {
 	background: hsl(158 48% 36%);
 	opacity: 0.65;
 }
@@ -576,7 +576,7 @@
 	border-top: 1px solid hsl(215 28% 28% / 0.08);
 	background: hsl(0 0% 100% / 0.22);
 }
-.playback-bar > span:last-child {
+.playback-bar > span:where(:last-child) {
 	font-size: 11px;
 	white-space: nowrap;
 }
@@ -733,11 +733,11 @@
 .library-item[aria-pressed="true"] {
 	box-shadow: inset 2px 0 0 var(--rhino-blue);
 }
-.library-item > span:nth-child(2) {
+.library-item > span:where(:nth-child(2)) {
 	flex: 1;
 	min-width: 0;
 }
-.library-item > svg:last-child {
+.library-item > svg:where(:last-child) {
 	margin-left: auto;
 	color: var(--rhino-blue);
 }
@@ -972,7 +972,7 @@
 	color: var(--rhino-ink);
 	font-size: 19px;
 }
-.workout-progress > span:last-child,
+.workout-progress > span:where(:last-child),
 .current-heading .eyebrow,
 .workout-ending-time > span {
 	display: inline-flex;
@@ -1117,7 +1117,7 @@
 	font-weight: 600;
 	line-height: 1.15;
 }
-.stepper-control output[data-compact] strong {
+.stepper-control output:where([data-compact]) strong {
 	font-size: clamp(12px, 3.5vw, 20px);
 }
 .stepper-control output span {
@@ -1166,7 +1166,7 @@
 .workout-action-row > button {
 	min-height: var(--workout-touch);
 }
-.workout-action-row > button:last-child {
+.workout-action-row > button:where(:last-child) {
 	flex: 1;
 }
 .workout-actions > button {
