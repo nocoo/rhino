@@ -8,11 +8,12 @@
 		"node": ">=26.0.0"
 	},
 	"scripts": {
-		"dev": "CLOUDFLARE_ENV=local vite --host 127.0.0.1",
+		"dev": "cf dev --mode local -- --host 127.0.0.1",
 		"login:prod": "cloudflared access login https://rhino.hexly.ai > /dev/null",
-		"build": "vite build",
-		"typegen": "wrangler types --include-runtime=false --strict-vars=false",
-		"typecheck": "tsc --noEmit",
+		"build": "cf build",
+		"cf:typegen": "cf workers types",
+		"typegen": "cf workers types",
+		"typecheck": "cf workers types && tsc --noEmit",
 		"lint": "biome check --error-on-warnings .",
 		"lint:fix": "biome check --write .",
 		"test": "vitest run",
@@ -22,9 +23,11 @@
 		"gate:l1": "bun scripts/gate-l1.ts",
 		"gate:security": "bun scripts/security.ts",
 		"gate:pre-push": "bun scripts/gate-pre-push.ts",
-		"db:migrate": "wrangler d1 migrations apply rhino-local --local --env local",
+		"db:migrate": "cf d1 migrations apply local-rhino-local --local --mode local --dir migrations",
 		"prepare": "husky",
-		"gate:verify": "bun scripts/verify-gates.ts"
+		"gate:verify": "bun scripts/verify-gates.ts",
+		"deploy": "cf deploy --prebuilt",
+		"deploy:check": "cf deploy --prebuilt --dry-run"
 	},
 	"dependencies": {
 		"@nocoo/basalt": "3.6.3",
@@ -37,7 +40,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
-		"@cloudflare/vite-plugin": "1.70.2",
+		"@cloudflare/vite-plugin": "2.0.0",
 		"@cloudflare/workers-types": "5.20261129.1",
 		"@playwright/test": "1.65.2",
 		"@testing-library/react": "16.3.3",
@@ -48,12 +51,12 @@
 		"@types/three": "0.187.0",
 		"@vitejs/plugin-react": "6.3.1",
 		"@vitest/coverage-v8": "5.1.2",
+		"cf": "1.0.0",
 		"husky": "9.1.7",
 		"jsdom": "31.0.1",
 		"typescript": "7.0.2",
 		"vite": "8.4.1",
-		"vitest": "5.1.2",
-		"wrangler": "4.171.0"
+		"vitest": "5.1.2"
 	},
 	"overrides": {
 		"sharp": "0.35.5",

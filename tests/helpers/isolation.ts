@@ -11,7 +11,10 @@ import {
 import { homedir } from "node:os";
 import { join, resolve, sep } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { cleanEnvironment, run } from "../../scripts/process.ts";
+import { Miniflare } from "miniflare";
+import cloudflareConfig from "../../cloudflare.config.ts";
+import { cleanEnvironment } from "../../scripts/process.ts";
+import type { WorkerEnv } from "../../worker/env.ts";
 
 export type TestRun = {
 	state: string;
@@ -19,11 +22,28 @@ export type TestRun = {
 	config: string;
 	env: NodeJS.ProcessEnv;
 	/** When true, retry read-only SQLite marker checks while a live Worker holds the D1 file. */
-	markerViaWrangler?: boolean;
+	retryMarker?: boolean;
 };
 
+type ResolvedWorkerConfig = {
+	worker: {
+		workersDev?: boolean;
+		previewUrls?: boolean;
+		domains?: string[];
+		env?: Record<string, { type?: string; value?: string; id?: string; name?: string }>;
+	};
+};
+
+function evaluateMode(mode: string): ResolvedWorkerConfig {
+	return (
+		typeof cloudflareConfig === "function"
+			? cloudflareConfig({ mode, command: "dev" } as never)
+			: cloudflareConfig
+	) as ResolvedWorkerConfig;
+}
+
 export function assertOwnedPath(state: string, id: string): void {
-	const root = resolve(".wrangler/tests");
+	const root = resolve(".cloudflare/tests");
 	if (
 		!/^[a-f0-9-]{36}$/.test(id) ||
 		lstatSync(root).isSymbolicLink() ||
@@ -32,7 +52,7 @@ export function assertOwnedPath(state: string, id: string): void {
 		throw new Error("Refusing unowned or symlinked test state");
 	}
 	if (realpathSync(root) !== root || !realpathSync(state).startsWith(root + sep)) {
-		throw new Error("Test state must stay inside .wrangler/tests");
+		throw new Error("Test state must stay inside .cloudflare/tests");
 	}
 	if (readFileSync(join(state, "run-id"), "utf8") !== id) throw new Error("Test run ID mismatch");
 	const walk = (path: string) => {
@@ -45,46 +65,31 @@ export function assertOwnedPath(state: string, id: string): void {
 }
 
 export function createTestRun(origin: string, jwks: string): TestRun {
-	const source = JSON.parse(readFileSync("wrangler.jsonc", "utf8"));
-	const test = source.env.test;
+	const prod = evaluateMode("production");
+	const test = evaluateMode("test");
+	const testEnv = test.worker.env ?? {};
+	const prodEnv = prod.worker.env ?? {};
+	const testDb = testEnv.DB;
+	const prodDb = prodEnv.DB;
 	if (
-		test.vars.RESOURCE_ENV !== "test" ||
-		test.routes.length ||
-		test.workers_dev ||
-		test.preview_urls ||
+		testEnv.RESOURCE_ENV?.value !== "test" ||
+		test.worker.domains?.length ||
+		test.worker.workersDev ||
+		test.worker.previewUrls ||
 		JSON.stringify(test).includes('"remote":true') ||
-		test.d1_databases.length !== 1 ||
-		test.d1_databases[0].binding !== "DB" ||
-		test.d1_databases[0].database_id !== "local-rhino-test" ||
-		source.d1_databases.some(
-			(db: { database_id: string }) => db.database_id === test.d1_databases[0].database_id,
-		)
+		testDb?.type !== "d1" ||
+		testDb.id !== "local-rhino-test" ||
+		prodDb?.id === testDb.id
 	) {
 		throw new Error("Tests require exclusively local test bindings");
 	}
-	mkdirSync(".wrangler/tests", { recursive: true });
+	mkdirSync(".cloudflare/tests", { recursive: true });
 	const id = crypto.randomUUID();
-	const state = mkdtempSync(resolve(".wrangler/tests", "run-"));
+	const state = mkdtempSync(resolve(".cloudflare/tests", "run-"));
 	writeFileSync(join(state, "run-id"), id);
 	assertOwnedPath(state, id);
-	const config = join(state, "wrangler.json");
-	const selected = {
-		name: "rhino-test",
-		main: resolve(source.main),
-		compatibility_date: source.compatibility_date,
-		compatibility_flags: source.compatibility_flags,
-		workers_dev: false,
-		preview_urls: false,
-		routes: [],
-		assets: test.assets,
-		vars: { ...test.vars, APP_ORIGIN: origin, TEST_ACCESS_JWKS: jwks },
-		d1_databases: test.d1_databases.map((db: object) => ({
-			...db,
-			migrations_dir: resolve("migrations"),
-			remote: false,
-		})),
-	};
-	writeFileSync(config, JSON.stringify({ ...selected, env: { test: selected } }));
+	const config = join(state, "test-config.json");
+	writeFileSync(config, JSON.stringify({ id, origin, jwks }));
 	const env = {
 		...cleanEnvironment(),
 		CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: "false",
@@ -97,7 +102,6 @@ export function createTestRun(origin: string, jwks: string): TestRun {
 		RHINO_TEST_URL: origin,
 		XDG_CONFIG_HOME: join(state, "config"),
 		XDG_CACHE_HOME: join(state, "cache"),
-		WRANGLER_LOG_PATH: join(state, "wrangler.log"),
 		PLAYWRIGHT_BROWSERS_PATH:
 			process.env.PLAYWRIGHT_BROWSERS_PATH ??
 			(process.platform === "linux"
@@ -107,36 +111,65 @@ export function createTestRun(origin: string, jwks: string): TestRun {
 	return { state, id, config, env };
 }
 
-async function executeSql(test: TestRun, sql: string): Promise<unknown> {
+function createD1Miniflare(state: string): Miniflare {
+	return new Miniflare({
+		resourcePersistencePath: join(state, "v3"),
+		workers: [
+			{
+				config: {
+					name: "rhino-test",
+					compatibilityDate: "2026-09-25",
+					manifest: {
+						mainModule: "index.js",
+						modules: {
+							"index.js": {
+								type: "esm",
+								contents: 'export default { fetch() { return new Response("ok"); } };',
+							},
+						},
+					},
+					env: {
+						DB: { type: "d1", id: "local-rhino-test" },
+					},
+				},
+			},
+		],
+	});
+}
+
+async function executeSql(test: TestRun, sql: string): Promise<void> {
 	assertOwnedPath(test.state, test.id);
-	const file = join(test.state, `query-${crypto.randomUUID()}.sql`);
-	writeFileSync(file, sql);
+	const database = new DatabaseSync(ownedDatabasePath(test.state), { timeout: 10_000 });
 	try {
-		return JSON.parse(
-			await run(
-				[
-					"node",
-					"node_modules/wrangler/bin/wrangler.js",
-					"d1",
-					"execute",
-					"rhino-test",
-					"--local",
-					"--config",
-					test.config,
-					"--env",
-					"test",
-					"--persist-to",
-					test.state,
-					"--file",
-					file,
-					"--json",
-				],
-				{ env: test.env, capture: true, timeout: 30_000 },
-			),
-		);
+		database.exec(sql);
 	} finally {
-		rmSync(file);
+		database.close();
 	}
+}
+
+export async function createTestWorkerEnv(
+	test: TestRun,
+	origin: string,
+	jwks: string,
+): Promise<{ env: WorkerEnv; dispose: () => Promise<void> }> {
+	assertOwnedPath(test.state, test.id);
+	const mf = createD1Miniflare(test.state);
+	const db = (await mf.getD1Database("DB")) as unknown as D1Database;
+	const env: WorkerEnv = {
+		DB: db,
+		ASSETS: { fetch: async () => new Response("Not Found", { status: 404 }) } as unknown as Fetcher,
+		DEPLOY_REVISION: "test",
+		RESOURCE_ENV: "test",
+		ACCESS_ISSUER: "https://nocoo.cloudflareaccess.com",
+		ACCESS_AUD: "rhino-test",
+		OWNER_SUB: "rhino-local-owner",
+		APP_ORIGIN: origin,
+		TEST_ACCESS_JWKS: jwks,
+	};
+	return {
+		env,
+		dispose: () => mf.dispose(),
+	};
 }
 
 const liveMarkerConnections = new WeakMap<TestRun, DatabaseSync>();
@@ -172,7 +205,7 @@ function markerDatabase(test: TestRun): DatabaseSync {
 
 export async function assertMarker(test: TestRun): Promise<void> {
 	assertOwnedPath(test.state, test.id);
-	if (!test.markerViaWrangler) {
+	if (!test.retryMarker) {
 		const database = new DatabaseSync(ownedDatabasePath(test.state), {
 			readOnly: true,
 			timeout: 10_000,
@@ -203,10 +236,16 @@ export async function localSql(test: TestRun, sql: string): Promise<unknown> {
 }
 
 export async function initializeDatabase(test: TestRun): Promise<void> {
-	await executeSql(
-		test,
-		`CREATE TABLE _test_marker(env TEXT NOT NULL CHECK(env='test'), run_id TEXT NOT NULL); INSERT INTO _test_marker VALUES('test','${test.id}');`,
-	);
+	assertOwnedPath(test.state, test.id);
+	const mf = createD1Miniflare(test.state);
+	try {
+		const db = await mf.getD1Database("DB");
+		await db.exec(
+			`CREATE TABLE _test_marker(env TEXT NOT NULL CHECK(env='test'), run_id TEXT NOT NULL); INSERT INTO _test_marker VALUES('test','${test.id}');`,
+		);
+	} finally {
+		await mf.dispose();
+	}
 	for (const file of readdirSync("migrations")
 		.filter((file) => file.endsWith(".sql"))
 		.sort()) {

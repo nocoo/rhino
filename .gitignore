@@ -9,3 +9,7 @@ playwright-report/
 .test-state/
 *.tsbuildinfo
 .DS_Store
+
+!.dev.vars.example
+!.env.example
+.cloudflare/

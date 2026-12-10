@@ -27,7 +27,7 @@ function harness() {
 		id: process.env.RHINO_TEST_RUN_ID,
 		config: process.env.RHINO_TEST_CONFIG,
 		env: process.env,
-		markerViaWrangler: true,
+		retryMarker: true,
 	};
 	const tokens = JSON.parse(process.env.RHINO_TEST_TOKENS) as Record<string, string>;
 	const call = async (

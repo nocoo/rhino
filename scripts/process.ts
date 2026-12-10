@@ -5,7 +5,6 @@ export function cleanEnvironment(): NodeJS.ProcessEnv {
 	for (const key of Object.keys(env)) {
 		if (/^(CLOUDFLARE_|CF_|RHINO_TEST_|TEST_ACCESS_)/.test(key)) delete env[key];
 	}
-	env.WRANGLER_SEND_METRICS = "false";
 	return env;
 }
 

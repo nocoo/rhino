@@ -5,8 +5,8 @@ Docs: [README](README.md) · [EN](docs/README.en.md) · [Docs](docs/README.md) �
 
 ## Commands & Pitfalls
 
-- Locked `wrangler` (not `cf`); `bun run dev` (`rhino.dev.hexly.ai`->`:7057`) starts Local; `bun run login:prod` auths Prod proxy.
-- `bun run db:migrate` is local D1 only; `test:l2`=`L3`, `test:l3`=`L4`, `gate:verify` probes hooks.
+- Cloudflare CLI (`cf@1.0.0`, `cloudflare.config.ts`) + Build Output v1 (`.cloudflare/output/v1/workers/default/`): `bun run dev` (`cf dev --mode local`, `rhino.dev.hexly.ai`->`:7057`), `bun run cf:typegen` (`cf workers types`), `bun run build` (`cf build`), `bun run deploy:check` (`cf deploy --prebuilt --dry-run`), `bun run login:prod` auths Prod proxy.
+- `bun run db:migrate` is local D1 only (`cf d1 migrations apply local-rhino-local --local --mode local --dir migrations`; prod CI uses D1 UUID `fe36652a-9c84-485f-bae3-384f395e45ea`); `test:l2`=`L3`, `test:l3`=`L4`, `gate:verify` probes hooks.
 - Rebuild 3D rig (`node assets-source/build-model.mjs`) & posters (`node assets-source/build-posters.mjs`).
 
 ## Invariants
@@ -17,7 +17,7 @@ Docs: [README](README.md) · [EN](docs/README.en.md) · [Docs](docs/README.md) �
 - Prod verifies Access RS256 iss/aud/exp/sub vs `OWNER_SUB` (blank fails closed; no email-header/auto-claim); `test` uses `TEST_ACCESS_JWKS`.
 - `/api/identity` fetches `lizheng.blog` from verified JWT non-blockingly; mutations need `APP_ORIGIN` + JSON (<=256 KiB); APIs `no-store`.
 - Dev gateway switches Local/E2E/Prod; Prod proxies to Access Worker (not D1), leaks no tokens, rejects stale reqs.
-- Tests use `.wrangler/tests/run-*` + `_test_marker` (never prod migrations); no remote bindings, CF creds, or daily-state resets.
+- Tests use `.cloudflare/tests/run-*` + `_test_marker` (never prod migrations); no remote bindings, CF creds, or daily-state resets.
 - Basalt + Lucide; 1 3D viewer, default pause, cleanup, WebGL fallback; 11 preview motions never set `instructionReady=true`.
 - `pipeline.yml` deploys on `main` (`deploy=true` on dispatch); Access skips `/api/live` (200/503), business routes need JWT.
 
@@ -29,8 +29,8 @@ Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.y
 
 ## Resources & Isolation
 
-| Lane  | State                      | Boundary                      |
-| ----- | -------------------------- | ----------------------------- |
-| Dev   | `:7057`, `.wrangler/state` | Local D1 + synthetic user     |
-| Tests | `.wrangler/tests/run-*`    | `_test_marker`, E2E, no creds |
-| Prod  | `rhino.hexly.ai`           | Access `nocoo`; read-only     |
+| Lane  | State                        | Boundary                      |
+| ----- | ---------------------------- | ----------------------------- |
+| Dev   | `:7057`, `.cloudflare/state` | Local D1 + synthetic user     |
+| Tests | `.cloudflare/tests/run-*`    | `_test_marker`, E2E, no creds |
+| Prod  | `rhino.hexly.ai`             | Access `nocoo`; read-only     |

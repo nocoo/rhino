@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { randomUUID, timingSafeEqual } from "node:crypto";
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync } from "node:fs";
 import {
 	createServer as createHttpServer,
 	type IncomingMessage,
@@ -11,6 +11,7 @@ import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
+import { Miniflare } from "miniflare";
 import { createIdentity } from "../tests/helpers/identity.ts";
 import { cleanupDatabase, createTestRun, initializeDatabase } from "../tests/helpers/isolation.ts";
 import { run } from "./process.ts";
@@ -185,29 +186,71 @@ async function proxyToWorker(
 	}
 }
 
-function writePrebuiltWranglerConfig(test: { state: string; config: string }): string {
-	const workerMain = resolve("dist/rhino/index.js");
-	const assetsDir = resolve("dist/client");
-	if (!existsSync(workerMain) || !existsSync(join(assetsDir, "index.html"))) {
+async function startPrebuiltWorker(
+	test: { state: string },
+	origin: string,
+	jwks: string,
+	workerPort: number,
+): Promise<Miniflare> {
+	const outputDir = resolve(".cloudflare/output/v1/workers/default");
+	const workerMain = join(outputDir, "bundle/index.js");
+	const assetsDir = join(outputDir, "assets");
+	const workerConfigPath = join(outputDir, "worker.config.json");
+	if (
+		!existsSync(workerMain) ||
+		!existsSync(join(assetsDir, "index.html")) ||
+		!existsSync(workerConfigPath)
+	) {
 		throw new Error(
-			"RHINO_PREBUILT_E2E=1 requires B1 build artifacts in dist/rhino and dist/client",
+			"RHINO_PREBUILT_E2E=1 requires B1 Build Output v1 artifacts in .cloudflare/output/v1/workers/default",
 		);
 	}
-	const parsed = JSON.parse(readFileSync(test.config, "utf8")) as {
-		env: { test: Record<string, unknown> };
+	const workerConfig = JSON.parse(readFileSync(workerConfigPath, "utf8")) as {
+		compatibilityDate: string;
+		compatibilityFlags?: string[];
 	};
-	const baseConfig = {
-		...parsed.env.test,
-		main: workerMain,
-		no_bundle: true,
-		assets: {
-			...(parsed.env.test.assets as Record<string, unknown>),
-			directory: assetsDir,
-		},
-	};
-	const prebuiltPath = join(test.state, "wrangler.prebuilt.json");
-	writeFileSync(prebuiltPath, JSON.stringify({ ...baseConfig, env: { test: baseConfig } }));
-	return prebuiltPath;
+	const mf = new Miniflare({
+		host: "127.0.0.1",
+		port: workerPort,
+		resourcePersistencePath: join(test.state, "v3"),
+		workers: [
+			{
+				config: {
+					name: "rhino-test",
+					compatibilityDate: workerConfig.compatibilityDate,
+					compatibilityFlags: workerConfig.compatibilityFlags,
+					manifest: {
+						mainModule: "index.js",
+						modules: {
+							"index.js": {
+								type: "esm",
+								contents: readFileSync(workerMain, "utf8"),
+							},
+						},
+					},
+					assets: {
+						directory: assetsDir,
+						hasUserWorker: true,
+						notFoundHandling: "single-page-application",
+						runWorkerFirst: true,
+					},
+					env: {
+						DB: { type: "d1", id: "local-rhino-test" },
+						ASSETS: { type: "assets" },
+						DEPLOY_REVISION: { type: "text", value: "test" },
+						RESOURCE_ENV: { type: "text", value: "test" },
+						ACCESS_ISSUER: { type: "text", value: "https://nocoo.cloudflareaccess.com" },
+						ACCESS_AUD: { type: "text", value: "rhino-test" },
+						OWNER_SUB: { type: "text", value: "rhino-local-owner" },
+						APP_ORIGIN: { type: "text", value: origin },
+						TEST_ACCESS_JWKS: { type: "text", value: jwks },
+					},
+				},
+			},
+		],
+	});
+	await mf.ready;
+	return mf;
 }
 
 const tier = process.argv[2];
@@ -221,6 +264,7 @@ const prebuiltE2E = tier === "l3" && process.env.RHINO_PREBUILT_E2E === "1";
 mkdirSync(`test-results/${tier}`, { recursive: true });
 const log = openSync(`test-results/${tier}/server.log`, "w");
 let server: ReturnType<typeof spawn> | undefined;
+let prebuiltWorker: Miniflare | undefined;
 let proxy: Server | undefined;
 let interrupted = false;
 const stop = () => {
@@ -237,34 +281,15 @@ try {
 	await initializeDatabase(test);
 	if (prebuiltE2E) {
 		const workerPort = await allocatePort();
-		const prebuiltConfig = writePrebuiltWranglerConfig(test);
+		prebuiltWorker = await startPrebuiltWorker(test, base, identity.jwks, workerPort);
 		proxy = await startPrebuiltProxy(port, workerPort);
-		server = spawn(
-			"node",
-			[
-				"node_modules/wrangler/bin/wrangler.js",
-				"dev",
-				"--config",
-				prebuiltConfig,
-				"--env",
-				"test",
-				"--no-bundle",
-				"--local",
-				"--persist-to",
-				test.state,
-				"--ip",
-				"127.0.0.1",
-				"--port",
-				String(workerPort),
-				"--show-interactive-dev-session=false",
-			],
-			{ env, detached: true, stdio: ["ignore", log, log] },
-		);
 	} else {
 		server = spawn(
 			"node",
 			[
 				"node_modules/vite/bin/vite.js",
+				"--mode",
+				"test",
 				"--host",
 				"127.0.0.1",
 				"--port",
@@ -273,11 +298,11 @@ try {
 			],
 			{ env, detached: true, stdio: ["ignore", log, log] },
 		);
+		server.once("error", stop);
 	}
-	server.once("error", stop);
 	const started = Date.now();
 	while (true) {
-		if (interrupted || server.exitCode !== null)
+		if (interrupted || (server && server.exitCode !== null))
 			throw new Error(
 				`Test Worker exited\n${readFileSync(`test-results/${tier}/server.log`, "utf8")}`,
 			);
@@ -315,6 +340,9 @@ try {
 } finally {
 	if (proxy) {
 		await new Promise<void>((resolveClose) => proxy?.close(() => resolveClose()));
+	}
+	if (prebuiltWorker) {
+		await prebuiltWorker.dispose();
 	}
 	if (server?.pid && server.exitCode === null) {
 		const exited = new Promise<void>((resolveExit) => server?.once("close", () => resolveExit()));

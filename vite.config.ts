@@ -16,8 +16,7 @@ export default defineConfig({
 		cloudflare({
 			inspectorPort: false,
 			remoteBindings: false,
-			configPath: process.env.RHINO_TEST_CONFIG ?? "wrangler.jsonc",
-			persistState: { path: testState ?? ".wrangler/state" },
+			persistState: { path: testState ?? ".cloudflare/state" },
 		}),
 	],
 	server: {
@@ -26,7 +25,7 @@ export default defineConfig({
 		port: 7057,
 		strictPort: true,
 		allowedHosts: ["rhino.dev.hexly.ai"],
-		watch: { ignored: ["**/.wrangler/**", "**/coverage/**", "**/test-results/**"] },
+		watch: { ignored: ["**/.cloudflare/**", "**/coverage/**", "**/test-results/**"] },
 	},
 	build: { sourcemap: true },
 });

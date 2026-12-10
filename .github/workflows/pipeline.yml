@@ -34,22 +34,22 @@ jobs:
       runtime-version: "1.4.2"
       node-version: "26.12.1"
       install-policy: blocked
-      deploy-cli: wrangler
-      wrangler-config: wrangler.jsonc
+      deploy-cli: cf
+      cf-version: "1.0.0"
       artifact-name: b1-dist
-      artifact-path: .
+      artifact-path: .cloudflare/output
       artifact-unpack-command: |
         bun scripts/verify-production.ts
         node -e '
           const fs = require("node:fs");
-          const p = "dist/rhino/wrangler.json";
+          const p = ".cloudflare/output/v1/workers/default/worker.config.json";
           const c = JSON.parse(fs.readFileSync(p, "utf8"));
-          c.vars.DEPLOY_REVISION = process.env.SOURCE_SHA;
+          c.env.DEPLOY_REVISION.value = process.env.SOURCE_SHA;
           fs.writeFileSync(p, `${JSON.stringify(c, null, "\t")}\n`);
         '
       d1-migrations: true
-      d1-databases: rhino
-      deploy-script: node node_modules/wrangler/bin/wrangler.js deploy --config dist/rhino/wrangler.json
+      d1-databases: fe36652a-9c84-485f-bae3-384f395e45ea
+      deploy-script: bun run deploy
       environment: production
       verify-command: bun scripts/verify-deployment.ts
       verify-retries: 6

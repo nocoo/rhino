@@ -49,8 +49,8 @@ On the configured development machine, open [rhino.dev.hexly.ai](https://rhino.d
 
 | Mode  | Data and behavior                                                                              |
 | ----- | ---------------------------------------------------------------------------------------------- |
-| Local | Default on every server start; `.wrangler/state` persists daily development data               |
-| E2E   | Creates a fresh temporary Wrangler database; leaving removes only its matching marked instance |
+| Local | Default on every server start; `.cloudflare/state` persists daily development data             |
+| E2E   | Creates a fresh temporary local D1 database; leaving removes only its matching marked instance |
 | Prod  | Proxies to the hosted Worker with real Access identity; reads and writes affect production     |
 
 Switching confirms the loss of unsaved edits and reloads the page. Old tabs are rejected rather than redirected to the new environment. Automated tests are locked to E2E. Hosted production has neither the selector nor the local gateway.

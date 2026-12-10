@@ -620,7 +620,7 @@ describe("plugin wiring and production token helper", () => {
 	it("reclaims the isolated child on IPC disconnect, preserving cleanup errors", async () => {
 		vi.stubEnv("CLOUDFLARE_ENV", "test");
 		vi.stubEnv("RHINO_TEST_STATE", "/tmp/owned");
-		vi.stubEnv("RHINO_TEST_CONFIG", "/tmp/owned/wrangler.json");
+		vi.stubEnv("RHINO_TEST_CONFIG", "/tmp/owned/test-config.json");
 		vi.stubEnv("RHINO_TEST_RUN_ID", "run-id");
 		const send = process.send;
 		process.send = vi.fn();
@@ -726,7 +726,7 @@ describe("plugin wiring and production token helper", () => {
 		const previousConfig = process.env.RHINO_TEST_CONFIG;
 		process.env.CLOUDFLARE_ENV = "test";
 		process.env.RHINO_TEST_STATE = "/tmp/rhino-env-test";
-		process.env.RHINO_TEST_CONFIG = "/tmp/rhino-env-test/wrangler.json";
+		process.env.RHINO_TEST_CONFIG = "/tmp/rhino-env-test/test-config.json";
 		try {
 			const configure = plugin.configureServer;
 			if (typeof configure !== "function") throw new Error("configureServer missing");

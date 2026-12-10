@@ -18,7 +18,7 @@ test("all owned routes enforce auth, real D1 persistence, conflicts and history"
 		id: process.env.RHINO_TEST_RUN_ID,
 		config: process.env.RHINO_TEST_CONFIG,
 		env: process.env,
-		markerViaWrangler: true,
+		retryMarker: true,
 	};
 	await exerciseApi({
 		origin,

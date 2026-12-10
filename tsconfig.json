@@ -20,7 +20,7 @@
 		"tests",
 		"scripts",
 		"*.config.ts",
-		"worker-configuration.d.ts"
+		".cloudflare/types/index.d.ts"
 	],
 	"exclude": ["node_modules", "dist", "coverage"]
 }

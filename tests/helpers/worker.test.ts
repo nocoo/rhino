@@ -1,7 +1,4 @@
-import { join } from "node:path";
 import { afterAll, beforeAll, expect, it, vi } from "vitest";
-import { getPlatformProxy } from "wrangler";
-import type { WorkerEnv } from "../../worker/env";
 import worker from "../../worker/index";
 import { exerciseApi } from "./api-scenarios";
 import { actualFromTarget, sessionTarget, uuid } from "./fixtures";
@@ -10,25 +7,20 @@ import {
 	assertOwnedPath,
 	cleanupDatabase,
 	createTestRun,
+	createTestWorkerEnv,
 	initializeDatabase,
 	type TestRun,
 } from "./isolation";
 
 let state: TestRun;
-let proxy: Awaited<ReturnType<typeof getPlatformProxy<WorkerEnv>>>;
+let proxy: Awaited<ReturnType<typeof createTestWorkerEnv>>;
 let identity: Awaited<ReturnType<typeof createIdentity>>;
 const origin = "http://127.0.0.1:17057";
 beforeAll(async () => {
 	identity = await createIdentity();
 	state = createTestRun(origin, identity.jwks);
 	await initializeDatabase(state);
-	proxy = await getPlatformProxy<WorkerEnv>({
-		configPath: state.config,
-		environment: "test",
-		persist: { path: join(state.state, "v3") },
-		remoteBindings: false,
-		envFiles: [],
-	});
+	proxy = await createTestWorkerEnv(state, origin, identity.jwks);
 	vi.spyOn(console, "log").mockImplementation(() => {});
 }, 60_000);
 afterAll(async () => {

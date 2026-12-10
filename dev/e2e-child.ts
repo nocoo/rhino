@@ -35,8 +35,6 @@ function childEnv(testEnv: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 	const env = {
 		...testEnv,
 		CI: "true",
-		WRANGLER_SEND_METRICS: "false",
-		WRANGLER_HIDE_BANNER: "true",
 		CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: "false",
 		CLOUDFLARE_INCLUDE_PROCESS_ENV: "false",
 	};
@@ -147,6 +145,8 @@ export async function startE2EChild(
 		const command = [
 			"node",
 			"node_modules/vite/bin/vite.js",
+			"--mode",
+			"test",
 			"--host",
 			"127.0.0.1",
 			"--port",
