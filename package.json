@@ -51,7 +51,7 @@
 		"@types/three": "0.187.0",
 		"@vitejs/plugin-react": "6.3.1",
 		"@vitest/coverage-v8": "5.1.2",
-		"cf": "1.0.0",
+		"cf": "1.1.0",
 		"husky": "9.1.7",
 		"jsdom": "31.0.1",
 		"typescript": "7.0.2",
