@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.10 - 2026-12-18
+
+- Bump `nocoo/base-ci` to `v2026.27` (`a8a318475855`) and pin Node.js `26.15.1`
+  (CVE-2026-143945).
+
 ## v0.2.9 - 2026-11-20
 
 - Upgrade `@nocoo/basalt` to `^3.5.1` (`3.5.1`), remove `lucide-react`, and
