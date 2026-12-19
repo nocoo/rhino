@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.2.11 - 2026-12-19
+
+- Migrate from Husky, Biome, Vitest, and `tsc` to native Bun 1.5 (`bun fmt`,
+  `bun lint`, `bun check`, and `bun test` with `tests/setup-dom.ts` jsdom
+  preload and LCOV coverage gate) and `.githooks/` (`pre-commit`, `pre-push`).
+- Bump `packageManager` and `@types/bun` to `1.5.0`; remove `@biomejs/biome`,
+  `husky`, `typescript`, `vitest`, `@vitest/coverage-v8`, `biome.json`,
+  `vitest.config.ts`, and `.husky/`.
+- Bump `nocoo/base-ci` workflows and actions to `v2026.28` (`75d55d94f2e5`)
+  and switch quality slots to `bun-check`, `bun-lint-fmt`, and `bun-test` with
+  `BUN_VERSION: "1.5.0"`.
+- Use `PRAGMA query_only = ON` in `tests/helpers/isolation.ts` for Bun 1.5
+  `node:sqlite` WAL compatibility and apply formatting/lint updates across
+  source, script, and test files.
+
 ## v0.2.10 - 2026-12-18
 
 - Bump `nocoo/base-ci` to `v2026.27` (`a8a318475855`) and pin Node.js `26.15.1`
