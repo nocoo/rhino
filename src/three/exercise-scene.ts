@@ -361,7 +361,7 @@ export async function createExerciseScene(
 		}
 	};
 	function updateLoop() {
-		if (disposed || !mixer) return;
+		if (disposed || !assets.mixer) return;
 		clock.start();
 		renderer.setAnimationLoop(playing && visible && !document.hidden ? animate : null);
 		render();
