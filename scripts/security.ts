@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+
 import { run } from "./process";
 
 mkdirSync("test-results/security", { recursive: true });

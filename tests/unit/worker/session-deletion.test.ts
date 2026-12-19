@@ -1,6 +1,7 @@
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from "bun:test";
 import { readFileSync } from "node:fs";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
+
 import {
 	type ApiData,
 	type GetProgressResponse,

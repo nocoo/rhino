@@ -27,7 +27,9 @@ export async function run(
 				try {
 					if (process.platform === "win32") child.kill("SIGKILL");
 					else process.kill(-child.pid, "SIGKILL");
-				} catch {}
+				} catch {
+					// Ignore if child already exited before SIGKILL.
+				}
 			}
 		};
 		const timer = setTimeout(stop, options.timeout ?? 180_000);

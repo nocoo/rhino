@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+bun fmt --staged --no-script
+bun lint --staged --no-script --max-warnings=0
+bun run gate:l1
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is required for pre-commit secret scanning" >&2
+  exit 1
+fi
+gitleaks git --staged --no-banner --redact

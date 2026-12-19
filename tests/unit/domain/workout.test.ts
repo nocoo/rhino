@@ -1,8 +1,9 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "bun:test";
+
 import {
 	type SessionActual,
-	type SessionTarget,
 	sessionActualSchema,
+	type SessionTarget,
 } from "../../../src/domain/contracts";
 import { emptyActual, validateSessionActual } from "../../../src/domain/session";
 import {

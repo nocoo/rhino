@@ -1,7 +1,8 @@
+import { expect, it } from "bun:test";
 import { mkdirSync, symlinkSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { expect, it } from "vitest";
+
 import { assertMarker, assertOwnedPath, cleanupDatabase, createTestRun } from "./isolation";
 
 it("refuses mismatched ownership or escaping symlinks before fixture writes and cleanup", async () => {

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { EXERCISE_VIDEO_REFERENCES } from "../../../src/data/exercise-videos";
 import { EXERCISES } from "../../../src/data/exercises";
 

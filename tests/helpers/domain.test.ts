@@ -1,4 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "bun:test";
+
 import * as contracts from "../../src/domain/contracts";
 import * as dates from "../../src/domain/dates";
 import { api, ApiError as ClientError, put } from "../../src/lib/api";

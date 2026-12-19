@@ -1,7 +1,8 @@
-// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from "bun:test";
+
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { useState } from "react";
-import { afterEach, expect, it, vi } from "vitest";
+
 import { useCalendarModel } from "../../../src/features/use-calendar-model";
 import type { RhinoModel } from "../../../src/features/use-rhino-model";
 import { api } from "../../../src/lib/api";
@@ -70,7 +71,7 @@ it("discards stale requests, reports failures and retries without false empty su
 	vi.mocked(api).mockImplementationOnce(
 		() =>
 			new Promise((yes) => {
-				resolve = yes;
+				resolve = (data) => yes(data as never);
 			}),
 	);
 	const hook = setup();

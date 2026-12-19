@@ -22,6 +22,7 @@ import {
 } from "@nocoo/basalt/components/table";
 import { ArrowUpRight, type LucideIcon, Pencil, Trash2 } from "@nocoo/basalt/icons";
 import { useRef } from "react";
+
 import { emphasisNames } from "../components/workout-summary";
 import { recordedWork } from "../domain/calendar";
 import type { SessionRecord } from "../domain/contracts";

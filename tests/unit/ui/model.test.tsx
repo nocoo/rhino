@@ -1,6 +1,7 @@
-// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from "bun:test";
+
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { useRhinoModel } from "../../../src/features/use-rhino-model";
 import * as client from "../../../src/lib/api";
 import {
@@ -67,7 +68,7 @@ beforeEach(() => {
 	loadedProfile = profile();
 	measurementRows = [];
 	current = null;
-	api.mockImplementation(async (path) => {
+	api.mockImplementation((async (path: string) => {
 		if (path === "/profile") return loadedProfile;
 		if (path === "/plans") return { current, history: [] };
 		if (path.startsWith("/measurements")) return { measurements: measurementRows };
@@ -79,7 +80,7 @@ beforeEach(() => {
 			sessions: [],
 			weeklyTotals: [],
 		};
-	});
+	}) as typeof client.api);
 });
 afterEach(cleanup);
 it("notifies the router when a record is opened", async () => {

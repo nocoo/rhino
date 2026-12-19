@@ -1,4 +1,5 @@
-import { expect, it } from "vitest";
+import { expect, it } from "bun:test";
+
 import type { MeasurementRecord, ProfileRecord } from "../../src/domain/contracts";
 import * as hash from "../../src/domain/hash";
 import * as metrics from "../../src/domain/metrics";

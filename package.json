@@ -3,7 +3,7 @@
 	"version": "0.2.10",
 	"private": true,
 	"type": "module",
-	"packageManager": "bun@1.4.2",
+	"packageManager": "bun@1.5.0",
 	"engines": {
 		"node": ">=26.0.0"
 	},
@@ -13,10 +13,13 @@
 		"build": "cf build",
 		"cf:typegen": "cf workers types",
 		"typegen": "cf workers types",
-		"typecheck": "cf workers types && tsc --noEmit",
-		"lint": "biome check --error-on-warnings .",
-		"lint:fix": "biome check --write .",
-		"test": "vitest run",
+		"typecheck": "cf workers types && bun check --no-script",
+		"lint": "bun lint --no-script --max-warnings=0",
+		"lint:fix": "bun lint --no-script --fix",
+		"format": "bun fmt --check --no-script",
+		"format:write": "bun fmt --no-script",
+		"check": "bun fmt --check --no-script && bun lint --no-script --max-warnings=0 && bun check --no-script",
+		"test": "bun test tests/unit tests/helpers",
 		"test:coverage": "bun scripts/unit-tests.ts",
 		"test:l2": "node scripts/run-tests.ts l2",
 		"test:l3": "node scripts/run-tests.ts l3",
@@ -24,7 +27,6 @@
 		"gate:security": "bun scripts/security.ts",
 		"gate:pre-push": "bun scripts/gate-pre-push.ts",
 		"db:migrate": "cf d1 migrations apply local-rhino-local --local --mode local --dir migrations",
-		"prepare": "husky",
 		"gate:verify": "bun scripts/verify-gates.ts",
 		"deploy": "cf deploy --prebuilt",
 		"deploy:check": "cf deploy --prebuilt --dry-run"
@@ -39,24 +41,19 @@
 		"zod": "4.6.7"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.11",
 		"@cloudflare/vite-plugin": "2.0.0",
 		"@cloudflare/workers-types": "5.20261129.1",
 		"@playwright/test": "1.66.0",
 		"@testing-library/react": "16.3.3",
-		"@types/bun": "1.4.5",
+		"@types/bun": "1.5.0",
 		"@types/node": "26.6.12",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"@types/three": "0.187.0",
 		"@vitejs/plugin-react": "6.3.1",
-		"@vitest/coverage-v8": "5.1.2",
 		"cf": "1.1.0",
-		"husky": "9.1.7",
 		"jsdom": "31.3.0",
-		"typescript": "7.0.2",
-		"vite": "8.4.4",
-		"vitest": "5.1.2"
+		"vite": "8.4.4"
 	},
 	"overrides": {
 		"sharp": "0.35.5",
@@ -64,7 +61,6 @@
 		"ws": "8.23.1"
 	},
 	"trustedDependencies": [
-		"@biomejs/biome",
 		"esbuild",
 		"workerd"
 	]

@@ -30,6 +30,7 @@ import {
 	UserRound,
 } from "@nocoo/basalt/icons";
 import { type ReactNode, useCallback, useState } from "react";
+
 import { version } from "../../../package.json";
 import type { IdentityProfile } from "../../domain/contracts";
 import { type Page, pageLabels } from "../../domain/routes";

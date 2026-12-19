@@ -1,6 +1,7 @@
+import { afterEach, describe, expect, it, vi } from "bun:test";
 import { once } from "node:events";
 import { createServer, type IncomingHttpHeaders, request } from "node:http";
-import { afterEach, describe, expect, it, vi } from "vitest";
+
 import {
 	createEnvironmentLayer,
 	type EnvironmentDescriptor,

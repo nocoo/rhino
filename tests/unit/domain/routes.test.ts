@@ -1,4 +1,5 @@
-import { expect, it } from "vitest";
+import { expect, it } from "bun:test";
+
 import { calendarPath, pageLabels, parseRoute, sessionPath } from "../../../src/domain/routes";
 import { uuid } from "../../helpers/fixtures";
 

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
+
 import { EXERCISES, exercisesForEquipment } from "../../../src/data/exercises";
 import {
 	ALGORITHM_VERSION,

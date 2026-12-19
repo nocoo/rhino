@@ -1,6 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { once } from "node:events";
 import { createServer } from "node:net";
+
 import { createIdentity } from "../tests/helpers/identity.ts";
 import { cleanupDatabase, createTestRun, initializeDatabase } from "../tests/helpers/isolation.ts";
 
@@ -54,7 +55,9 @@ async function stopProcess(child: ChildProcess): Promise<void> {
 		if (child.pid) {
 			try {
 				process.kill(-child.pid, "SIGKILL");
-			} catch {}
+			} catch {
+				// Ignore if child already exited before SIGKILL.
+			}
 		}
 	}, 10_000);
 	try {
@@ -79,7 +82,9 @@ async function waitForLive(url: string, token: string, child: ChildProcess): Pro
 				await response.body?.cancel();
 				return;
 			}
-		} catch {}
+		} catch {
+			// Ignore transient failures while waiting for server readiness.
+		}
 		await new Promise((resolve) => setTimeout(resolve, 200));
 	}
 	throw new Error("E2E Worker failed authenticated readiness");

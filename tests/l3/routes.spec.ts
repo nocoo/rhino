@@ -1,4 +1,5 @@
 import { expect, type Locator, test } from "@playwright/test";
+
 import { addDays, localDateInTimeZone } from "../../src/domain/dates";
 import { calendarPath, sessionPath } from "../../src/domain/routes";
 import { sessionTarget, uuid } from "../helpers/fixtures";

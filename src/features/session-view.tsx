@@ -25,6 +25,7 @@ import {
 	Wind,
 } from "@nocoo/basalt/icons";
 import { Suspense, useEffect, useRef, useState } from "react";
+
 import { Choice, Field } from "../components/fields";
 import { NumberStepper } from "../components/number-stepper";
 import { emphasisNames, exerciseNames } from "../components/workout-summary";

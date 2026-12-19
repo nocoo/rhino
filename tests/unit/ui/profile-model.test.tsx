@@ -1,6 +1,7 @@
-// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from "bun:test";
+
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
+
 import { useProfileModel } from "../../../src/features/use-profile-model";
 import type { RhinoModel } from "../../../src/features/use-rhino-model";
 import { profileValues } from "../../helpers/fixtures";

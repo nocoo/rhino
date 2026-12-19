@@ -1,6 +1,7 @@
-// @vitest-environment jsdom
+import { afterEach, expect, it } from "bun:test";
+
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { afterEach, expect, it } from "vitest";
+
 import { useSessionModel } from "../../../src/features/use-session-model";
 import { sessionRecord, uuid } from "../../helpers/fixtures";
 

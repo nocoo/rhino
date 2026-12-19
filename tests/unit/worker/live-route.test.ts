@@ -1,4 +1,5 @@
-import { expect, it, vi } from "vitest";
+import { expect, it, vi } from "bun:test";
+
 import { version } from "../../../package.json";
 import type { WorkerEnv } from "../../../worker/env";
 import { handleApi } from "../../../worker/index";

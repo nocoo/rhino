@@ -11,6 +11,7 @@ import {
 	Leaf,
 	Play,
 } from "@nocoo/basalt/icons";
+
 import type { Page } from "../components/frame";
 import { emphasisNames, WorkoutSummary } from "../components/workout-summary";
 import { WEEKDAY_LABELS, weekdayOf } from "../domain/dates";

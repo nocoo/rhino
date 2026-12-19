@@ -1,10 +1,10 @@
 import {
 	ANIMATION_PROPS,
+	cartesianAxisProps,
 	CHART_PLOT_MARGIN,
 	CHART_TYPE,
 	ChartFrame,
 	type ChartSeriesDescriptor,
-	cartesianAxisProps,
 	chartTooltipProps,
 	GRID_PROPS,
 	RESPONSIVE_CONTAINER_PROPS,

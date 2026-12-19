@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import type { IdentityProfile } from "../domain/contracts";
 import { api } from "../lib/api";
 

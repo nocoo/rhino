@@ -1,6 +1,7 @@
-// @vitest-environment jsdom
+import { afterEach, describe, expect, it, vi } from "bun:test";
+
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+
 import { emptyActual } from "../../../src/domain/session";
 import { workoutSteps } from "../../../src/domain/workout";
 import type { RhinoModel } from "../../../src/features/use-rhino-model";

@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "bun:test";
+
 import worker from "../../worker/index";
 import { exerciseApi } from "./api-scenarios";
 import { actualFromTarget, sessionTarget, uuid } from "./fixtures";

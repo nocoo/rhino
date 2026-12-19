@@ -1,4 +1,5 @@
-import { afterEach, beforeAll, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, expect, it, vi } from "bun:test";
+
 import { ApiError } from "../../src/domain/contracts";
 import {
 	assertOwner,

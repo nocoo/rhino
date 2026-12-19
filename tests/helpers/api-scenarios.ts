@@ -1,4 +1,5 @@
 import { strict as assert } from "node:assert";
+
 import { version } from "../../package.json";
 import {
 	API_ROUTES,
@@ -262,7 +263,7 @@ export async function exerciseApi(harness: ApiHarness): Promise<void> {
 		},
 		409,
 	);
-	saved = await call<PutSessionResponse>("PUT", `/api/sessions/${sessionId}`, {
+	await call<PutSessionResponse>("PUT", `/api/sessions/${sessionId}`, {
 		...session,
 		expectedVersion: 1,
 		mutationId: uuid(),

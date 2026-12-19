@@ -1,4 +1,5 @@
-import { expect, it } from "vitest";
+import { expect, it } from "bun:test";
+
 import { planPreviewSchema } from "../../src/domain/contracts";
 import { estimateStrengthMinutes, isReviewDue, previewPlan } from "../../src/domain/planning";
 import { planInput, sessionTarget } from "./fixtures";

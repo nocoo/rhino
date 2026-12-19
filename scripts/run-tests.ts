@@ -11,7 +11,9 @@ import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
+
 import { Miniflare } from "miniflare";
+
 import { createIdentity } from "../tests/helpers/identity.ts";
 import { cleanupDatabase, createTestRun, initializeDatabase } from "../tests/helpers/isolation.ts";
 import { run } from "./process.ts";
@@ -272,7 +274,9 @@ const stop = () => {
 	if (server?.pid) {
 		try {
 			process.kill(-server.pid, "SIGTERM");
-		} catch {}
+		} catch {
+			// Ignore if server already exited.
+		}
 	}
 };
 process.once("SIGINT", stop);
@@ -312,7 +316,9 @@ try {
 				signal: AbortSignal.timeout(1000),
 			});
 			if (response.ok) break;
-		} catch {}
+		} catch {
+			// Ignore transient failures while waiting for server readiness.
+		}
 		if (Date.now() - started > 45_000)
 			throw new Error(`Worker startup timeout. See test-results/${tier}/server.log`);
 		await new Promise((resolveDelay) => setTimeout(resolveDelay, 200));
@@ -348,12 +354,16 @@ try {
 		const exited = new Promise<void>((resolveExit) => server?.once("close", () => resolveExit()));
 		try {
 			process.kill(-server.pid, "SIGTERM");
-		} catch {}
+		} catch {
+			// Ignore if server already exited before SIGTERM.
+		}
 		await Promise.race([exited, new Promise((resolveDelay) => setTimeout(resolveDelay, 3000))]);
 		if (server.exitCode === null) {
 			try {
 				process.kill(-server.pid, "SIGKILL");
-			} catch {}
+			} catch {
+				// Ignore if server already exited before SIGKILL.
+			}
 			await exited;
 		}
 	}

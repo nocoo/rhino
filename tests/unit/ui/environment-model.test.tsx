@@ -1,6 +1,7 @@
-// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from "bun:test";
+
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
+
 import { useEnvironment } from "../../../src/features/use-environment";
 import * as environment from "../../../src/models/environment";
 

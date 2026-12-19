@@ -1,6 +1,7 @@
 import { cloudflare } from "@cloudflare/vite-plugin";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+
 import { rhinoEnvironments } from "./dev/environment.ts";
 
 const testState = process.env.RHINO_TEST_STATE;

@@ -1,9 +1,9 @@
 import { exercisesForEquipment, getExercise } from "../data/exercises";
 import {
 	ALGORITHM_VERSION,
-	CATALOG_VERSION,
 	type CardioIntensity,
 	type CardioSegmentTarget,
+	CATALOG_VERSION,
 	type PlanInput,
 	type PlanPreview,
 	type PlanRationale,
@@ -14,7 +14,7 @@ import {
 	type WeeklySlot,
 	type WorkingSetTarget,
 } from "./contracts";
-import { WEEKDAY_LABELS, WEEKDAYS, type Weekday, weekdayIndex } from "./dates";
+import { type Weekday, WEEKDAY_LABELS, weekdayIndex, WEEKDAYS } from "./dates";
 import { stableUuid } from "./hash";
 
 const PREP_DEFAULT = 8;
@@ -177,7 +177,7 @@ function plannedStrengthCount(
 	days: readonly Weekday[],
 ): number {
 	const open = days.filter((day) => !reservedCardio.has(day)).length;
-	let desired = 2;
+	let desired: number;
 	if (slotCount === 1) {
 		desired = goal === "strength-first" ? 1 : 0;
 	} else if (slotCount === 2) {

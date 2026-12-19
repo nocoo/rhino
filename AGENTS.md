@@ -5,8 +5,9 @@ Docs: [README](README.md) · [EN](docs/README.en.md) · [Docs](docs/README.md) �
 
 ## Commands & Pitfalls
 
-- Cloudflare CLI (`cf@1.0.0`, `cloudflare.config.ts`) + Build Output v1 (`.cloudflare/output/v1/workers/default/`): `bun run dev` (`cf dev --mode local`, `rhino.dev.hexly.ai`->`:7057`), `bun run cf:typegen` (`cf workers types`), `bun run build` (`cf build`), `bun run deploy:check` (`cf deploy --prebuilt --dry-run`), `bun run login:prod` auths Prod proxy.
-- `bun run db:migrate` is local D1 only (`cf d1 migrations apply local-rhino-local --local --mode local --dir migrations`; prod CI uses D1 UUID `fe36652a-9c84-485f-bae3-384f395e45ea`); `test:l2`=`L3`, `test:l3`=`L4`, `gate:verify` probes hooks.
+- Cloudflare CLI (`cf@1.0.0`, `cloudflare.config.ts`) + Build Output v1 (`.cloudflare/output/v1/workers/default/`): `bun run dev` (`cf dev --mode local`, `rhino.dev.hexly.ai`->`:7057`), `bun run cf:typegen` (`cf workers types`), `bun run typecheck` (`cf workers types && bun check --no-script`), `bun run check` (`fmt` + `lint` + `check`), `bun run build` (`cf build`), `bun run deploy:check` (`cf deploy --prebuilt --dry-run`), `bun run login:prod` auths Prod proxy.
+- `bun run db:migrate` is local D1 only (`cf d1 migrations apply local-rhino-local --local --mode local --dir migrations`; prod CI uses D1 UUID `fe36652a-9c84-485f-bae3-384f395e45ea`); `test`=`bun test tests/unit tests/helpers` (with `tests/setup-dom.ts` jsdom preload), `test:l2`=`L3`, `test:l3`=`L4`, `gate:verify` probes `.githooks/`.
+- Zero-dep Git hooks live in `.githooks/` (`git config core.hooksPath .githooks`), replacing Husky/Biome/Vitest/`tsc`.
 - Rebuild 3D rig (`node assets-source/build-model.mjs`) & posters (`node assets-source/build-posters.mjs`).
 
 ## Invariants
@@ -25,7 +26,9 @@ Docs: [README](README.md) · [EN](docs/README.en.md) · [Docs](docs/README.md) �
 
 Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml)).
 
-- `L2`: `N/A` (`L1`/`L3`); `L1` (80%×4) excludes `.tsx`, Three.js, `dev/**`; `L3`=`test:l2`, `L4`=sharded `test:l3`.
+- `L2`: `N/A` (`L1`/`L3`); `L1` (`bun test --coverage` + `lcov_gate.ts`, aggregate lines >=90% & functions >=90%, no BRF/BRH branches in Bun LCOV) excludes `.tsx`, Three.js, `dev/**`, `worker/env.ts` (type-only); `L3`=`test:l2`, `L4`=sharded `test:l3`.
+- `bun lint` lacks Biome's CSS/HTML rules, `performance/noDelete`, and `security/noSecrets` (covered by G1 `gitleaks`).
+- `tests/helpers/isolation.ts` opens D1 SQLite with `PRAGMA query_only = ON` because Bun 1.5 `node:sqlite` fails with `SQLITE_CANTOPEN (14)` on WAL DBs opened `{ readOnly: true }` without `-shm`.
 
 ## Resources & Isolation
 

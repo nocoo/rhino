@@ -19,6 +19,7 @@ import {
 	ShieldCheck,
 } from "@nocoo/basalt/icons";
 import { useState } from "react";
+
 import { Choice, Field } from "../components/fields";
 import { EQUIPMENT } from "../data/exercises";
 import { useProfileModel } from "./use-profile-model";

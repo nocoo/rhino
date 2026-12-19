@@ -5,11 +5,11 @@ import {
 	defaultGuidance,
 	defaultPreferences,
 	type GetProfileResponse,
+	parseWithSchema,
 	PROFILE_ID,
 	type PutProfileRequest,
-	type PutProfileResponse,
-	parseWithSchema,
 	putProfileRequestSchema,
+	type PutProfileResponse,
 } from "../../src/domain/contracts";
 import { localDateInTimeZone, utcNow } from "../../src/domain/dates";
 import { contentHash } from "../../src/domain/hash";

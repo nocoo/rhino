@@ -1,4 +1,5 @@
-import { afterEach, beforeAll, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, expect, it, vi } from "bun:test";
+
 import type { WorkerEnv } from "../../../worker/env";
 import { handleApi } from "../../../worker/index";
 import { createIdentity } from "../../helpers/identity";

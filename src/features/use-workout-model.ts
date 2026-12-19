@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+
 import type { CardioIntensity, SessionActual, SessionRecord } from "../domain/contracts";
 import { emptyActual } from "../domain/session";
 import {

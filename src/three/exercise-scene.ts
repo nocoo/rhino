@@ -20,6 +20,7 @@ import {
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { type GLTF, GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
 import { getExercise } from "../data/exercises";
 import type { StrengthExerciseId } from "../domain/contracts";
 import { type CameraView, FIELD_OF_VIEW, frameBounds } from "./framing";
@@ -89,9 +90,8 @@ export async function createExerciseScene(
 	let visible = true;
 	let currentId = exercise;
 	let showMuscles = true;
-	let mixer: AnimationMixer;
+	const assets: { model?: Group; mixer?: AnimationMixer } = {};
 	let duration = 4;
-	let model: Group;
 	let view: CameraView = defaultCameraView(exercise);
 	let direction: Exclude<CameraView, "detail"> = view === "rear" ? "rear" : "front";
 	const bounds = new Box3(new Vector3(-0.6, 0, -0.3), new Vector3(0.6, 2.3, 0.5));
@@ -168,9 +168,9 @@ export async function createExerciseScene(
 		controls.dispose();
 		document.removeEventListener("visibilitychange", updateLoop);
 		renderer.domElement.removeEventListener("webglcontextlost", contextLost);
-		if (mixer && model) {
-			mixer.stopAllAction();
-			mixer.uncacheRoot(model);
+		if (assets.mixer && assets.model) {
+			assets.mixer.stopAllAction();
+			assets.mixer.uncacheRoot(assets.model);
 		}
 		scene.traverse((object) => {
 			if (object instanceof Mesh) {
@@ -193,7 +193,8 @@ export async function createExerciseScene(
 		dispose();
 		throw error;
 	}
-	model = gltf.scene;
+	const model = gltf.scene;
+	assets.model = model;
 	model.traverse((object) => {
 		if (object instanceof SkinnedMesh) {
 			body = object;
@@ -204,7 +205,8 @@ export async function createExerciseScene(
 		}
 	});
 	scene.add(model);
-	mixer = new AnimationMixer(model);
+	const mixer = new AnimationMixer(model);
+	assets.mixer = mixer;
 	const handheld: Group[] = [];
 	const rod = (radius = 0.015) => {
 		const item = new Mesh(new CylinderGeometry(radius, radius, 1, 12), metal);

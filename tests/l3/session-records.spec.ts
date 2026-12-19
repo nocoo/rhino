@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import type { SessionRecord } from "../../src/domain/contracts";
 import { addDays, localDateInTimeZone } from "../../src/domain/dates";
 import { calendarPath } from "../../src/domain/routes";

@@ -81,9 +81,7 @@
 }
 .environment-switch button[role="radio"]::before {
 	inset-block: calc(
-		(var(--basalt-size-control-sm) - var(--basalt-size-touch)) /
-		2 -
-		var(--basalt-border-width)
+		(var(--basalt-size-control-sm) - var(--basalt-size-touch)) / 2 - var(--basalt-border-width)
 	);
 	inset-inline: 0;
 }

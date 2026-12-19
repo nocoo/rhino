@@ -13,6 +13,7 @@ import {
 	Sparkles,
 } from "@nocoo/basalt/icons";
 import { Suspense } from "react";
+
 import type { Page } from "../components/frame";
 import { WorkoutSummary } from "../components/workout-summary";
 import type { StrengthExerciseId } from "../domain/contracts";

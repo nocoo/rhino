@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "bun:test";
+
 import { contentHash } from "../../src/domain/hash";
 import * as db from "../../worker/db";
 import type { WorkerEnv } from "../../worker/env";

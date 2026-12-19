@@ -10,6 +10,7 @@ import {
 import { LoadingScreen } from "@nocoo/basalt/components/loading-screen";
 import { AccentProvider } from "@nocoo/basalt/providers/accent";
 import { createRoot } from "react-dom/client";
+
 import { App } from "./app";
 import { initializeEnvironment } from "./models/environment";
 import "./styles.css";

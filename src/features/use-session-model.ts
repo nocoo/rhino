@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import { getExercise } from "../data/exercises";
 import type {
 	CardioIntensity,

@@ -10,6 +10,7 @@ import {
 	TableRow,
 } from "@nocoo/basalt/components/table";
 import { Activity, ArrowUpRight, HeartPulse, Plus, Scale, TrendingUp } from "@nocoo/basalt/icons";
+
 import { TrendLineChart } from "../components/trend-line-chart";
 import type { RhinoModel } from "./use-rhino-model";
 

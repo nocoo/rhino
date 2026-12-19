@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+
 import { bindings, defineConfig } from "cf/config";
 
 function readTestOverrides(): { origin: string; jwks: string } {

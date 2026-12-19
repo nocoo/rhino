@@ -11,7 +11,9 @@ import {
 import { homedir } from "node:os";
 import { join, resolve, sep } from "node:path";
 import { DatabaseSync } from "node:sqlite";
+
 import { Miniflare } from "miniflare";
+
 import cloudflareConfig from "../../cloudflare.config.ts";
 import { cleanEnvironment } from "../../scripts/process.ts";
 import type { WorkerEnv } from "../../worker/env.ts";
@@ -195,9 +197,10 @@ function markerDatabase(test: TestRun): DatabaseSync {
 	let database = liveMarkerConnections.get(test);
 	if (!database) {
 		database = new DatabaseSync(ownedDatabasePath(test.state), {
-			readOnly: true,
 			timeout: 10_000,
 		});
+		// Bun 1.5's node:sqlite fails with SQLITE_CANTOPEN (14) on WAL DBs opened readOnly without -shm.
+		database.exec("PRAGMA query_only = ON");
 		liveMarkerConnections.set(test, database);
 	}
 	return database;
@@ -207,10 +210,10 @@ export async function assertMarker(test: TestRun): Promise<void> {
 	assertOwnedPath(test.state, test.id);
 	if (!test.retryMarker) {
 		const database = new DatabaseSync(ownedDatabasePath(test.state), {
-			readOnly: true,
 			timeout: 10_000,
 		});
 		try {
+			database.exec("PRAGMA query_only = ON");
 			readMarkerFromDatabase(database, test.id);
 		} finally {
 			database.close();

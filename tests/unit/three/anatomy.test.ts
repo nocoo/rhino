@@ -1,7 +1,9 @@
+import { describe, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
+
 import { AnimationMixer, Box3, PerspectiveCamera, SkinnedMesh, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { describe, expect, it } from "vitest";
+
 import { EXERCISES } from "../../../src/data/exercises";
 import { FIELD_OF_VIEW, frameBounds } from "../../../src/three/framing";
 

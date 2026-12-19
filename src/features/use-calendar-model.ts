@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import { calendarDays, monthlyActivity, shiftMonth } from "../domain/calendar";
 import type { GetSessionsResponse, SessionRecord } from "../domain/contracts";
 import { isValidMonth } from "../domain/dates";

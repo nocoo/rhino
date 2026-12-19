@@ -11,6 +11,7 @@ import { AppHeader, AppHeaderMenuButton, ProjectLinks } from "@nocoo/basalt/comp
 import { AppMain, AppShell, AppSkipLink } from "@nocoo/basalt/components/app-shell";
 import { ThemeToggle } from "@nocoo/basalt/components/theme-toggle";
 import { type ReactNode, useEffect, useId, useRef } from "react";
+
 import { type Page, pageLabels } from "../domain/routes";
 import { useBrowserChrome } from "../hooks/use-browser-chrome";
 import { useIsMobile } from "../hooks/use-mobile";
@@ -45,7 +46,6 @@ function FrameInner({
 	const menuButton = useRef<HTMLButtonElement>(null);
 	const drawerId = useId();
 
-	// biome-ignore lint/correctness/useExhaustiveDependencies: close the drawer when route content changes
 	useEffect(() => {
 		setMobileOpen(false);
 	}, [page, contentKey, setMobileOpen]);

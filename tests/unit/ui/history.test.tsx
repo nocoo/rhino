@@ -1,6 +1,7 @@
-// @vitest-environment jsdom
+import { afterEach, beforeEach, expect, it, vi } from "bun:test";
+
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
 import { confirmNavigation, useHistory } from "../../../src/hooks/use-history";
 
 beforeEach(() => window.history.replaceState(null, "", "/"));

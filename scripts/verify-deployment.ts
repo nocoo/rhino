@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+
 import { version } from "../package.json";
 import { run } from "./process";
 

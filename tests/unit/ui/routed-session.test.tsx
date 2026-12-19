@@ -1,6 +1,7 @@
-// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from "bun:test";
+
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
+
 import { useRoutedSession } from "../../../src/hooks/use-routed-session";
 import { api } from "../../../src/lib/api";
 import { sessionRecord } from "../../helpers/fixtures";
@@ -36,7 +37,7 @@ it("supports retry and discards results/errors after navigation", async () => {
 	vi.mocked(api).mockImplementationOnce(
 		() =>
 			new Promise((yes) => {
-				resolve = yes;
+				resolve = (value) => yes(value as never);
 			}),
 	);
 	act(() => hook.result.current.retry());

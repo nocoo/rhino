@@ -10,6 +10,7 @@ import {
 	Sparkles,
 } from "@nocoo/basalt/icons";
 import { useState } from "react";
+
 import { Choice, Field } from "../components/fields";
 import { WorkoutSummary } from "../components/workout-summary";
 import { defaultPreferences, type GoalPreference, type PlanInput } from "../domain/contracts";

@@ -1,8 +1,9 @@
-import { expect, it } from "vitest";
+import { expect, it } from "bun:test";
+
 import {
 	assertTransition,
-	type ComparableSession,
 	canTransition,
+	type ComparableSession,
 	emptyActual,
 	suggestProgression,
 	validateSessionActual,
