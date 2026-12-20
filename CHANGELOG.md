@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.2.12 - 2026-12-20
+
+- Upgrade `@nocoo/basalt` to `3.7.0`, migrate mobile navigation from hand-rolled `Sheet` to `SidebarDrawer`, replace `PersistedSidebarProvider` with `<SidebarProvider storageKey="rhino:sidebar-collapsed">`, and adopt structured `SidebarItem` rows.
+
 ## v0.2.11 - 2026-12-19
 
 - Migrate from Husky, Biome, Vitest, and `tsc` to native Bun 1.5 (`bun fmt`,
