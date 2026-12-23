@@ -409,7 +409,7 @@
 
     "error-stack-parser-es": ["error-stack-parser-es@1.0.5", "", {}, "sha1-5qFlXdEvObs6hb9McIgYfXh0Ayc="],
 
-    "es-toolkit": ["es-toolkit@1.52.0", "", {}, "sha1-cerxqLGINO93Y37Mu4hbpMA81t0="],
+    "es-toolkit": ["es-toolkit@1.54.0", "", {}, "sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ=="],
 
     "eventemitter3": ["eventemitter3@5.0.4", "", {}, "sha1-qG1mFwQzcS3egUcHrFK1JxzrH+s="],
 
