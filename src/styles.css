@@ -73,6 +73,8 @@
 .environment-switch [data-slot="segment-control-viewport"] {
 	overflow: visible;
 	padding-bottom: 0;
+	mask-image: none;
+	animation: none;
 }
 .environment-switch button[role="radio"] {
 	min-height: var(--basalt-size-control-sm);
