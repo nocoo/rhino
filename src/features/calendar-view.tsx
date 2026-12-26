@@ -1,4 +1,4 @@
-import { Button, Input, LayerCard } from "@nocoo/basalt";
+import { Badge, Button, Input, LayerCard } from "@nocoo/basalt";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { SectionRule } from "@nocoo/basalt/components/section-rule";
 import {
@@ -146,7 +146,7 @@ export function CalendarView({
 							</span>
 						}
 						actions={
-							calendar.selected === model.today ? <span className="pill">今天</span> : undefined
+							calendar.selected === model.today ? <Badge tone="info">今天</Badge> : undefined
 						}
 					/>
 					{calendar.loading ? (

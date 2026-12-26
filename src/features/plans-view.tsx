@@ -1,4 +1,4 @@
-import { Button, LayerCard } from "@nocoo/basalt";
+import { Badge, Button, LayerCard } from "@nocoo/basalt";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { SectionRule } from "@nocoo/basalt/components/section-rule";
 import {
@@ -51,9 +51,9 @@ export function PlansView({ model }: { model: RhinoModel }) {
 				description="频次由你决定。每月复盘，保留有效的动作，而不是为了变化而变化。"
 				actions={
 					model.plans.current ? (
-						<span className="pill">
+						<Badge tone="info">
 							计划 v{model.plans.current.revision} · {model.plans.current.reviewMonth}
-						</span>
+						</Badge>
 					) : undefined
 				}
 			/>
@@ -62,7 +62,9 @@ export function PlansView({ model }: { model: RhinoModel }) {
 					<h2 className="card-title">
 						<SlidersHorizontal size={17} /> 计划偏好
 					</h2>
-					<span className="pill pill-muted mono">{model.today.slice(0, 7)} 复盘周期</span>
+					<Badge tone="neutral">
+						<span className="mono">{model.today.slice(0, 7)} 复盘周期</span>
+					</Badge>
 				</LayerCard.Header>
 				<LayerCard.Body>
 					<form
@@ -135,9 +137,9 @@ export function PlansView({ model }: { model: RhinoModel }) {
 						<div className="card-footer">
 							<div>
 								<div className="callout-title-row">
-									<span className="pill pill-warning">
+									<Badge tone="warning">
 										<Sparkles size={12} /> 待采用预览
-									</span>
+									</Badge>
 									<strong>计划预览</strong>
 								</div>
 								<p className="field-hint">采用后会创建新版本，历史训练保持不变。</p>
@@ -161,7 +163,11 @@ export function PlansView({ model }: { model: RhinoModel }) {
 							<CalendarDays size={15} /> {model.preview ? "预览周安排" : "当前周安排"}
 						</span>
 					}
-					actions={<span className="pill pill-muted mono">每周 {slots.length} 场</span>}
+					actions={
+						<Badge tone="neutral">
+							<span className="mono">每周 {slots.length} 场</span>
+						</Badge>
+					}
 				>
 					<div className="plan-grid">
 						{slots.map((slot, index) => (
@@ -191,7 +197,9 @@ export function PlansView({ model }: { model: RhinoModel }) {
 						<h2 className="card-title">
 							<History size={17} /> 计划版本
 						</h2>
-						<span className="pill pill-muted mono">共 {model.plans.history.length} 个版本</span>
+						<Badge tone="neutral">
+							<span className="mono">共 {model.plans.history.length} 个版本</span>
+						</Badge>
 					</LayerCard.Header>
 					<LayerCard.Body>
 						<div className="plan-revision-grid">
@@ -207,9 +215,13 @@ export function PlansView({ model }: { model: RhinoModel }) {
 											<strong className="mono">v{plan.revision}</strong> · {plan.reviewMonth} · 每周{" "}
 											{plan.input.weeklyFrequency} 次
 										</span>
-										<span className={isCurrent ? "pill pill-success" : "pill pill-muted mono"}>
-											{isCurrent ? "当前采用" : `${plan.input.sessionTimeBudgetMinutes}′`}
-										</span>
+										<Badge tone={isCurrent ? "success" : "neutral"}>
+											{isCurrent ? (
+												"当前采用"
+											) : (
+												<span className="mono">{plan.input.sessionTimeBudgetMinutes}′</span>
+											)}
+										</Badge>
 									</div>
 								);
 							})}

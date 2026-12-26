@@ -1,4 +1,5 @@
 import {
+	Badge,
 	Button,
 	Dialog,
 	DialogContent,
@@ -123,9 +124,7 @@ export function SessionView({
 						<Flag size={15} /> 结束训练
 					</Button>
 				) : (
-					<span className="pill">
-						{prep ? `${editor.target.timeBudgetMinutes} 分钟` : "已结束"}
-					</span>
+					<Badge tone="info">{prep ? `${editor.target.timeBudgetMinutes} 分钟` : "已结束"}</Badge>
 				)}
 			</header>
 			{model.error && (

@@ -1,4 +1,4 @@
-import { Button, LayerCard } from "@nocoo/basalt";
+import { Badge, Button, LayerCard } from "@nocoo/basalt";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { StatCard, StatGrid } from "@nocoo/basalt/components/stat-card";
 import {
@@ -21,11 +21,11 @@ const sessionStatusLabels = {
 	abandoned: "已放弃",
 } as const;
 
-const sessionStatusPills = {
-	draft: "pill pill-warning",
-	active: "pill pill-warning",
-	completed: "pill pill-success",
-	abandoned: "pill pill-muted",
+const sessionStatusTones = {
+	draft: "warning",
+	active: "warning",
+	completed: "success",
+	abandoned: "neutral",
 } as const;
 
 export function ProgressView({
@@ -153,7 +153,9 @@ export function ProgressView({
 					<h2 className="card-title">
 						<Scale size={17} /> 原始测量数据
 					</h2>
-					<span className="pill pill-muted mono">{points.length} 条</span>
+					<Badge tone="neutral">
+						<span className="mono">{points.length} 条</span>
+					</Badge>
 				</LayerCard.Header>
 				<LayerCard.Body>
 					{points.length ? (
@@ -187,7 +189,9 @@ export function ProgressView({
 					<h2 className="card-title">
 						<Activity size={17} /> 训练记录
 					</h2>
-					<span className="pill pill-muted mono">{model.sessions.length} 场</span>
+					<Badge tone="neutral">
+						<span className="mono">{model.sessions.length} 场</span>
+					</Badge>
 				</LayerCard.Header>
 				<LayerCard.Body>
 					{model.sessions.length ? (
@@ -209,9 +213,9 @@ export function ProgressView({
 												{session.target.emphasis === "cardio" ? "有氧骑行" : "力量与有氧"}
 											</TableCell>
 											<TableCell>
-												<span className={sessionStatusPills[session.status]}>
+												<Badge tone={sessionStatusTones[session.status]} dot>
 													{sessionStatusLabels[session.status]}
-												</span>
+												</Badge>
 											</TableCell>
 											<TableCell>
 												<Button

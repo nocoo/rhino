@@ -1,4 +1,4 @@
-import { Button, LayerCard } from "@nocoo/basalt";
+import { Badge, Button, LayerCard } from "@nocoo/basalt";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { SectionRule } from "@nocoo/basalt/components/section-rule";
 import {
@@ -43,9 +43,9 @@ export function ProfileView({ model }: { model: RhinoModel }) {
 						<h2 className="card-title">
 							<ShieldCheck size={18} /> 个人档案
 						</h2>
-						<span className={current ? "pill pill-success" : "pill pill-muted"}>
+						<Badge tone={current ? "success" : "neutral"}>
 							{current ? `已建立 · v${current.version}` : "待建立"}
-						</span>
+						</Badge>
 					</LayerCard.Header>
 					<LayerCard.Body>
 						<form
@@ -148,9 +148,11 @@ export function ProfileView({ model }: { model: RhinoModel }) {
 									</span>
 								}
 								actions={
-									<span className="pill pill-muted mono">
-										已选 {editor.preferences.equipmentIds.length} / {EQUIPMENT.length}
-									</span>
+									<Badge tone="neutral">
+										<span className="mono">
+											已选 {editor.preferences.equipmentIds.length} / {EQUIPMENT.length}
+										</span>
+									</Badge>
 								}
 							>
 								<div className="form-actions">
@@ -202,7 +204,7 @@ export function ProfileView({ model }: { model: RhinoModel }) {
 						<h2 className="card-title">
 							<Scale size={18} /> 记录身体数据
 						</h2>
-						<span className="pill pill-muted">同日同类更新</span>
+						<Badge tone="neutral">同日同类更新</Badge>
 					</LayerCard.Header>
 					<LayerCard.Body className="stack">
 						<Field label="测量日期" type="date" value={date} onChange={setDate} />
@@ -263,7 +265,9 @@ export function ProfileView({ model }: { model: RhinoModel }) {
 					<h2 className="card-title">
 						<History size={17} /> 测量历史
 					</h2>
-					<span className="pill pill-muted mono">{model.measurements.length} 条</span>
+					<Badge tone="neutral">
+						<span className="mono">{model.measurements.length} 条</span>
+					</Badge>
 				</LayerCard.Header>
 				<LayerCard.Body>
 					{model.measurements.length ? (
@@ -283,9 +287,9 @@ export function ProfileView({ model }: { model: RhinoModel }) {
 											<TableRow key={item.id}>
 												<TableCell className="mono">{item.effectiveDate}</TableCell>
 												<TableCell>
-													<span className={item.kind === "height" ? "pill pill-muted" : "pill"}>
+													<Badge tone={item.kind === "height" ? "neutral" : "info"}>
 														{item.kind === "height" ? "身高" : "体重"}
-													</span>
+													</Badge>
 												</TableCell>
 												<TableCell className="mono">
 													{item.value} {item.kind === "height" ? "cm" : "kg"}

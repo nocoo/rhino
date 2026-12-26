@@ -1,4 +1,4 @@
-import { Button, LayerCard } from "@nocoo/basalt";
+import { Badge, Button, LayerCard } from "@nocoo/basalt";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { SectionRule } from "@nocoo/basalt/components/section-rule";
 import { StatCard, StatGrid } from "@nocoo/basalt/components/stat-card";
@@ -101,9 +101,11 @@ export function TodayView({
 							</span>
 						}
 						actions={
-							<span className="pill pill-muted mono">
-								{start.slice(5).replace("-", ".")} — {days[6].slice(5).replace("-", ".")}
-							</span>
+							<Badge tone="neutral">
+								<span className="mono">
+									{start.slice(5).replace("-", ".")} — {days[6].slice(5).replace("-", ".")}
+								</span>
+							</Badge>
 						}
 					>
 						<div className="week-strip">
@@ -138,9 +140,9 @@ export function TodayView({
 							<LayerCard.Body className="card-footer">
 								<div>
 									<div className="callout-title-row">
-										<span className="pill pill-warning">
+										<Badge tone="warning">
 											<Clock3 size={12} /> {pending.status === "active" ? "进行中" : "草稿"}
-										</span>
+										</Badge>
 										<strong className="callout-title">有一场训练等待继续</strong>
 									</div>
 									<p className="field-hint">{pending.localDate} · 已保存的训练草稿</p>

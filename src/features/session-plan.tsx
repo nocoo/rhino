@@ -1,4 +1,4 @@
-import { Button, LayerCard } from "@nocoo/basalt";
+import { Badge, Button, LayerCard } from "@nocoo/basalt";
 import { Eye } from "@nocoo/basalt/icons";
 
 import { Choice } from "../components/fields";
@@ -201,13 +201,13 @@ export function SessionPlan({
 													<div className="card-footer">
 														<span className="banner-content">
 															<strong className="field-hint">第 {i + 1} 组</strong>
-															<span
-																className={
+															<Badge
+																tone={
 																	set.status === "performed"
-																		? "pill pill-success"
+																		? "success"
 																		: set.status === "skipped"
-																			? "pill pill-muted"
-																			: "pill pill-warning"
+																			? "neutral"
+																			: "warning"
 																}
 															>
 																{set.status === "performed"
@@ -215,7 +215,7 @@ export function SessionPlan({
 																	: set.status === "skipped"
 																		? "已跳过"
 																		: "未记录"}
-															</span>
+															</Badge>
 														</span>
 														<Button
 															size="sm"

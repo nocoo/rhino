@@ -1,4 +1,4 @@
-import { Button, LayerCard } from "@nocoo/basalt";
+import { Badge, Button, LayerCard } from "@nocoo/basalt";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { SectionRule } from "@nocoo/basalt/components/section-rule";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@nocoo/basalt/components/tabs";
@@ -125,9 +125,9 @@ export function LibraryView({
 				title="每一个动作，都值得做好。"
 				description="观察动作路径，理解目标肌群。旋转视角，按自己的速度学习。"
 				actions={
-					<span className="pill">
-						<BookOpen size={13} /> {EXERCISES.length} 个动作预览
-					</span>
+					<Badge tone="info">
+						<BookOpen size={12} /> {EXERCISES.length} 个动作预览
+					</Badge>
 				}
 			/>
 			<div className="library-layout">
@@ -174,7 +174,7 @@ export function LibraryView({
 							<span className="section-label">
 								<Image size={14} /> 查看静态动作阶段（未审核示意）
 							</span>
-							<span className="pill pill-muted">展开 / 收起</span>
+							<Badge tone="neutral">展开 / 收起</Badge>
 						</summary>
 						<div className="phase-poster-body">
 							<img
@@ -192,9 +192,9 @@ export function LibraryView({
 								<span className="eyebrow muted">动作要点</span>
 								<h2>{exerciseNames[selected]}</h2>
 							</div>
-							<span className="pill">
+							<Badge tone="info">
 								{exercise.loadConvention === "per-hand" ? "负重按每只哑铃记录" : "负重按总重量记录"}
-							</span>
+							</Badge>
 						</LayerCard.Header>
 						<LayerCard.Body className="technique-grid">
 							<SectionRule title="动作要点">
@@ -210,19 +210,15 @@ export function LibraryView({
 										<div key={muscle.id} className="exercise-row">
 											<span className="muscle-dot" data-role={muscle.role} />
 											<span
-												style={{
-													fontSize: 13,
-													fontWeight: muscle.role === "primary" ? 550 : 400,
-												}}
+												className={
+													muscle.role === "primary" ? "muscle-name muscle-primary" : "muscle-name"
+												}
 											>
 												{muscle.name}
 											</span>
-											<span
-												className={muscle.role === "primary" ? "pill" : "pill pill-muted"}
-												style={{ marginLeft: "auto" }}
-											>
+											<Badge tone={muscle.role === "primary" ? "info" : "neutral"}>
 												{muscle.role === "primary" ? "主要" : "辅助"}
-											</span>
+											</Badge>
 										</div>
 									))}
 								</div>

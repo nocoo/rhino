@@ -1,4 +1,4 @@
-import { Button, LayerCard } from "@nocoo/basalt";
+import { Badge, Button, LayerCard } from "@nocoo/basalt";
 import { ArrowRight, Bike, Clock3, Dumbbell, Play, SlidersHorizontal } from "@nocoo/basalt/icons";
 
 import { EXERCISES } from "../data/exercises";
@@ -37,10 +37,10 @@ export function WorkoutSummary({
 					<span className="eyebrow muted">{subtitle ?? "下一次训练"}</span>
 					<h2>{emphasisNames[target.emphasis]}</h2>
 				</div>
-				<span className="pill">
+				<Badge tone="info">
 					{exercises.length ? <Dumbbell size={12} /> : <Bike size={12} />}
 					{exercises.length ? "力量 + 有氧" : "纯有氧"}
-				</span>
+				</Badge>
 			</LayerCard.Header>
 			<LayerCard.Body>
 				<div className="workout-meta">
