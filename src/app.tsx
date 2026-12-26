@@ -107,20 +107,32 @@ function Workspace() {
 				)}
 				{route.kind === "missing" ? (
 					<LayerCard>
-						<h2>没有这个页面</h2>
-						<p>地址可能已失效，请返回训练日历。</p>
-						<Button onClick={() => navigate("calendar")}>返回训练日历</Button>
+						<LayerCard.Header>
+							<h1 className="card-title">没有这个页面</h1>
+						</LayerCard.Header>
+						<LayerCard.Body>
+							<p className="field-hint">地址可能已失效，请返回训练日历。</p>
+						</LayerCard.Body>
+						<LayerCard.Footer>
+							<Button onClick={() => navigate("calendar")}>返回训练日历</Button>
+						</LayerCard.Footer>
 					</LayerCard>
 				) : model.loading ? (
 					<LayerCard.Loading label="正在加载私人训练空间" />
 				) : route.sessionId && !active ? (
 					sessionRoute.error ? (
 						<LayerCard>
-							<p role="alert">{sessionRoute.error}</p>
-							<Button onClick={sessionRoute.retry}>重试加载训练</Button>
-							<Button variant="secondary" onClick={() => router.navigate(route.parent)}>
-								返回上一页
-							</Button>
+							<LayerCard.Body className="stack">
+								<p role="alert" className="error-message">
+									{sessionRoute.error}
+								</p>
+								<div className="form-actions">
+									<Button onClick={sessionRoute.retry}>重试加载训练</Button>
+									<Button variant="secondary" onClick={() => router.navigate(route.parent)}>
+										返回上一页
+									</Button>
+								</div>
+							</LayerCard.Body>
 						</LayerCard>
 					) : (
 						<LayerCard.Loading label="正在加载训练记录" />

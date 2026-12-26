@@ -112,6 +112,7 @@ function FrameInner({
 					breadcrumbs={headerBreadcrumbs}
 					breadcrumbsLabel="面包屑导航"
 					title={title ?? pageLabels[page]}
+					titleAs="span"
 					actions={
 						<>
 							<EnvironmentSwitch />

@@ -18,7 +18,7 @@ export function EnvironmentSwitch() {
 	return (
 		<div className="environment-switch">
 			<SegmentControl
-				legend="数据环境"
+				aria-label="数据环境"
 				value={model.environment.mode}
 				disabled={model.busy}
 				onValueChange={(mode) => void model.select(mode)}

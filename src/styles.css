@@ -63,30 +63,6 @@
 	position: relative;
 	flex-shrink: 0;
 }
-.environment-switch legend {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-}
-.environment-switch [data-slot="segment-control-viewport"] {
-	overflow: visible;
-	padding-bottom: 0;
-	mask-image: none;
-	animation: none;
-}
-.environment-switch button[role="radio"] {
-	min-height: var(--basalt-size-control-sm);
-	height: var(--basalt-size-control-sm);
-	line-height: var(--basalt-leading-action-sm);
-}
-.environment-switch button[role="radio"]::before {
-	inset-block: calc(
-		(var(--basalt-size-control-sm) - var(--basalt-size-touch)) / 2 - var(--basalt-border-width)
-	);
-	inset-inline: 0;
-}
 .environment-error {
 	position: absolute;
 	top: calc(100% + 8px);
@@ -125,10 +101,8 @@
 	background: hsl(var(--basalt-primary) / 0.12);
 }
 .mono,
-.metric-value,
-.version-pill,
-[data-slot="stat-card-value"] {
-	font-family: "SFMono-Regular", Consolas, monospace;
+.metric-value {
+	font-family: var(--basalt-font-mono), "SFMono-Regular", Consolas, monospace;
 	font-variant-numeric: tabular-nums;
 }
 .muted {
@@ -689,12 +663,6 @@
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: var(--rhino-gap);
 }
-.basalt-ui[data-basalt-surface].plan-preview-card {
-	border: 1px solid hsl(var(--basalt-primary) / 0.32);
-	background:
-		linear-gradient(135deg, hsl(var(--basalt-primary) / 0.08), transparent 60%),
-		hsl(var(--basalt-card));
-}
 .plan-revision-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -872,7 +840,7 @@
 	}
 }
 @media (max-width: 479px) {
-	.rhino-header:has(.environment-switch) h1 {
+	.rhino-header:has(.environment-switch) > div:first-child > div:last-child > span:last-child {
 		display: none;
 	}
 	.form-grid {

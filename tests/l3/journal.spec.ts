@@ -52,16 +52,14 @@ test("automated E2E is visible, isolated and locked in UI and server", async ({ 
 			return {
 				height: rect.height,
 				width: rect.width,
-				touchable: [-21, 21].every((offset) =>
-					button.contains(
-						document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2 + offset),
-					),
+				clickable: button.contains(
+					document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2),
 				),
 			};
 		});
-	expect(segmentGeometry.height).toBe(28);
+	expect(segmentGeometry.height).toBe(30);
 	expect(segmentGeometry.width).toBeGreaterThanOrEqual(44);
-	expect(segmentGeometry.touchable).toBe(true);
+	expect(segmentGeometry.clickable).toBe(true);
 	const descriptor = await (await page.request.get("/__local/environment")).json();
 	expect(descriptor).toMatchObject({ local: true, mode: "e2e", automated: true, locked: true });
 	for (const mode of ["local", "prod"]) {

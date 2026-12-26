@@ -57,7 +57,7 @@ export function TodayView({
 				}
 			/>
 			{current && current.reviewMonth !== model.today.slice(0, 7) && (
-				<LayerCard className="plan-preview-card">
+				<LayerCard outlined>
 					<LayerCard.Body className="card-footer">
 						<div className="coach-note">
 							<Sparkles size={17} />
@@ -134,7 +134,7 @@ export function TodayView({
 						<CalendarDays size={16} /> 打开训练日历 <ArrowRight size={14} />
 					</Button>
 					{pending && (
-						<LayerCard className="plan-preview-card">
+						<LayerCard outlined>
 							<LayerCard.Body className="card-footer">
 								<div>
 									<div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>

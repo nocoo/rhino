@@ -130,7 +130,7 @@ export function PlansView({ model }: { model: RhinoModel }) {
 				</div>
 			)}
 			{model.preview && (
-				<LayerCard className="plan-preview-card">
+				<LayerCard outlined>
 					<LayerCard.Body className="stack">
 						<div className="card-footer">
 							<div>

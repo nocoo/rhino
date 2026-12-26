@@ -1,15 +1,22 @@
 import { LinkProvider } from "@nocoo/basalt";
-import { type AnchorHTMLAttributes, createContext, type ReactNode, useContext } from "react";
+import {
+	type AnchorHTMLAttributes,
+	createContext,
+	forwardRef,
+	type ReactNode,
+	useContext,
+} from "react";
 
 const Navigation = createContext<(href: string) => boolean>(() => false);
 
-function HistoryLink({
-	onClick,
-	...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+const HistoryLink = forwardRef<
+	HTMLAnchorElement,
+	AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
+>(function HistoryLink({ onClick, ...props }, ref) {
 	const navigate = useContext(Navigation);
 	return (
 		<a
+			ref={ref}
 			{...props}
 			href={props.href}
 			onClick={(event) => {
@@ -31,7 +38,7 @@ function HistoryLink({
 			}}
 		/>
 	);
-}
+});
 
 export function HistoryLinks({
 	navigate,

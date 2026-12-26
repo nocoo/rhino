@@ -52,7 +52,7 @@ function RhinoSidebarBody({ variant, activePage, onNavigate, onDismiss, identity
 	const avatar = (
 		<Avatar>
 			{avatarUrl ? <AvatarImage src={avatarUrl} alt={name} /> : null}
-			<AvatarFallback className="text-basalt-sm">{initial}</AvatarFallback>
+			<AvatarFallback>{initial}</AvatarFallback>
 		</Avatar>
 	);
 
