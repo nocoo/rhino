@@ -89,7 +89,7 @@ function Workspace() {
 				contentKey={`${page}/${route.sessionId ?? route.kind}/${route.sessionMode ?? ""}`}
 			>
 				{model.error && !active && (
-					<div role="alert" className="error-message" style={{ marginBottom: 16 }}>
+					<div role="alert" className="error-message workspace-banner">
 						<span className="banner-content">
 							<AlertTriangle size={15} aria-hidden="true" />
 							<span>{model.error}</span>
@@ -100,7 +100,7 @@ function Workspace() {
 					</div>
 				)}
 				{model.message && !active && (
-					<p className="status-message" role="status" style={{ marginBottom: 16 }}>
+					<p className="status-message workspace-banner" role="status">
 						<CheckCircle2 size={15} aria-hidden="true" />
 						<span>{model.message}</span>
 					</p>

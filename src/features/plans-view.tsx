@@ -134,7 +134,7 @@ export function PlansView({ model }: { model: RhinoModel }) {
 					<LayerCard.Body className="stack">
 						<div className="card-footer">
 							<div>
-								<div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+								<div className="callout-title-row">
 									<span className="pill pill-warning">
 										<Sparkles size={12} /> 待采用预览
 									</span>

@@ -490,7 +490,6 @@ export function SessionView({
 			</Dialog>
 			<Dialog open={ending} onOpenChange={setEnding}>
 				<DialogContent
-					className="workout-ending"
 					showCloseButton={false}
 					onCloseAutoFocus={(event) => {
 						event.preventDefault();
@@ -499,7 +498,7 @@ export function SessionView({
 				>
 					<DialogHeader>
 						<DialogTitle>结束这场训练？</DialogTitle>
-						<DialogDescription className="workout-ending-description">
+						<DialogDescription>
 							已记录 {completed} / {workout.steps.length}{" "}
 							组或段。正在进行但尚未保存的这一组不会自动计入，已保存记录会保留。
 						</DialogDescription>

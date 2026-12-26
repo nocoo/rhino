@@ -31,7 +31,7 @@ export function WorkoutSummary({
 }) {
 	const exercises = target.blocks.flatMap((block) => block.exercises);
 	return (
-		<LayerCard className="workout-card">
+		<LayerCard>
 			<LayerCard.Header className="workout-heading">
 				<div>
 					<span className="eyebrow muted">{subtitle ?? "下一次训练"}</span>
@@ -93,7 +93,7 @@ export function WorkoutSummary({
 					))}
 				</div>
 				{!exercises.length && (
-					<div className="coach-callout" style={{ marginTop: 12 }}>
+					<div className="coach-callout exercise-empty-callout">
 						<p className="coach-note">
 							舒适起步，逐渐进入目标强度。今天没有力量动作，也可以是一次完整的训练。
 						</p>

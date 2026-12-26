@@ -137,11 +137,11 @@ export function TodayView({
 						<LayerCard outlined>
 							<LayerCard.Body className="card-footer">
 								<div>
-									<div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+									<div className="callout-title-row">
 										<span className="pill pill-warning">
 											<Clock3 size={12} /> {pending.status === "active" ? "进行中" : "草稿"}
 										</span>
-										<strong style={{ fontSize: 14 }}>有一场训练等待继续</strong>
+										<strong className="callout-title">有一场训练等待继续</strong>
 									</div>
 									<p className="field-hint">{pending.localDate} · 已保存的训练草稿</p>
 								</div>
@@ -177,7 +177,7 @@ export function TodayView({
 						<div className="coach-note">
 							<Leaf size={18} />
 							<div>
-								<strong style={{ color: "var(--rhino-ink)" }}>一致性，比完美更重要。</strong>
+								<strong className="callout-emphasis">一致性，比完美更重要。</strong>
 								<p>热身轻松一点，力量训练留有余力。今天不必练到力竭，也不必弥补昨天。</p>
 							</div>
 						</div>

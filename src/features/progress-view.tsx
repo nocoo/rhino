@@ -100,8 +100,8 @@ export function ProgressView({
 						</h2>
 						<span className="eyebrow muted">体重 / 千克</span>
 					</LayerCard.Header>
-					<LayerCard.Body>
-						{data.length ? (
+					{data.length ? (
+						<LayerCard.Body>
 							<TrendLineChart
 								data={data}
 								series={[{ key: "weight", label: "体重" }]}
@@ -112,13 +112,13 @@ export function ProgressView({
 								xValueFormatter={(value) => String(value).slice(5)}
 								summary="按真实测量日期绘制，没有记录的日期不会补零。"
 							/>
-						) : (
-							<LayerCard.Empty
-								title="还没有体重记录"
-								description="记录一次体重，让趋势从这里开始。"
-							/>
-						)}
-					</LayerCard.Body>
+						</LayerCard.Body>
+					) : (
+						<LayerCard.Empty
+							title="还没有体重记录"
+							description="记录一次体重，让趋势从这里开始。"
+						/>
+					)}
 				</LayerCard>
 				<LayerCard className="chart-card">
 					<LayerCard.Header className="card-footer">
@@ -127,8 +127,8 @@ export function ProgressView({
 						</h2>
 						<span className="eyebrow muted">身体质量指数</span>
 					</LayerCard.Header>
-					<LayerCard.Body>
-						{data.some((item) => item.bmi !== null) ? (
+					{data.some((item) => item.bmi !== null) ? (
+						<LayerCard.Body>
 							<TrendLineChart
 								data={data}
 								series={[{ key: "bmi", label: "BMI" }]}
@@ -139,13 +139,13 @@ export function ProgressView({
 								xValueFormatter={(value) => String(value).slice(5)}
 								summary="BMI 由测量时有效身高与体重计算，不能区分脂肪与肌肉。"
 							/>
-						) : (
-							<LayerCard.Empty
-								title="需要身高与体重"
-								description="先记录有效日期不晚于体重的身高，即可计算 BMI。"
-							/>
-						)}
-					</LayerCard.Body>
+						</LayerCard.Body>
+					) : (
+						<LayerCard.Empty
+							title="需要身高与体重"
+							description="先记录有效日期不晚于体重的身高，即可计算 BMI。"
+						/>
+					)}
 				</LayerCard>
 			</div>
 			<LayerCard>

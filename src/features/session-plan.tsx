@@ -125,11 +125,7 @@ export function SessionPlan({
 							</LayerCard>
 						) : (
 							block.exercises.map((exercise) => (
-								<LayerCard
-									key={exercise.id}
-									className="timeline-card exercise-plan-card"
-									padding="sm"
-								>
+								<LayerCard key={exercise.id} className="timeline-card" padding="sm">
 									<div className="exercise-plan-heading">
 										<img
 											className="plan-exercise-poster"
