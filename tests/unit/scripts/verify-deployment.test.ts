@@ -6,7 +6,13 @@ import { run } from "../../../scripts/process";
 vi.mock("../../../scripts/process", () => ({ run: vi.fn() }));
 
 const revision = "a".repeat(40);
-const health = { status: "ok", name: "rhino", version, revision };
+const health = { status: "ok", name: "rhino", version, revision, checks: { db: "ok" } };
+const liveHeaders = {
+	"content-type": "application/json; charset=utf-8",
+	"cache-control": "no-store",
+	"x-robots-tag": "noindex",
+	"x-content-type-options": "nosniff",
+};
 const access = {
 	status: 302,
 	headers: {
@@ -25,10 +31,7 @@ afterEach(() => {
 	vi.resetModules();
 });
 
-function responses(
-	body: unknown = health,
-	init: ResponseInit = { headers: { "cache-control": "no-store" } },
-) {
+function responses(body: unknown = health, init: ResponseInit = { headers: liveHeaders }) {
 	return vi
 		.fn()
 		.mockResolvedValueOnce(Response.json(body, init))
@@ -52,7 +55,7 @@ it("checks anonymous exact-revision D1 health and the protected Access boundary"
 it.each([
 	{ ...health, version: "0.0.0" },
 	{ ...health, revision: "b".repeat(40) },
-	{ ...health, status: "error" },
+	{ ...health, status: "down" },
 	{ ...health, name: "other" },
 	{ status: "ok", name: "rhino", version },
 	{ ...health, extra: "unexpected" },
@@ -67,14 +70,16 @@ it.each([
 });
 
 it.each([
-	{ status: 503, headers: { "cache-control": "no-store" } },
-	{ status: 302, headers: { "cache-control": "no-store" } },
+	{ status: 503, headers: liveHeaders },
+	{ status: 302, headers: liveHeaders },
 	{ status: 200 },
-	{ status: 200, headers: { "cache-control": "public, max-age=60" } },
-])("rejects non-200 or cacheable health: %j", async (init) => {
+	{ status: 200, headers: { ...liveHeaders, "cache-control": "public, max-age=60" } },
+	{ status: 200, headers: { ...liveHeaders, "x-robots-tag": "index" } },
+	{ status: 200, headers: { ...liveHeaders, "x-content-type-options": "" } },
+])("rejects non-200 or invalid health headers: %j", async (init) => {
 	vi.stubGlobal("fetch", responses(health, init));
 	await expect(import("../../../scripts/verify-deployment")).rejects.toThrow(
-		"Production health must return uncached HTTP 200",
+		"Production health must return uncached HTTP 200 with required headers",
 	);
 });
 
@@ -86,7 +91,7 @@ it.each([
 ])("rejects a response without the exact Access boundary: %j", async (init) => {
 	const fetch = vi
 		.fn()
-		.mockResolvedValueOnce(Response.json(health, { headers: { "cache-control": "no-store" } }))
+		.mockResolvedValueOnce(Response.json(health, { headers: liveHeaders }))
 		.mockResolvedValueOnce(new Response(null, init));
 	vi.stubGlobal("fetch", fetch);
 	await expect(import("../../../scripts/verify-deployment")).rejects.toThrow(

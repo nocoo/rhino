@@ -21,7 +21,7 @@ export async function prepareDependencies(path: string): Promise<void> {
 		const installed = JSON.parse(
 			readFileSync(join(source, "node_modules", name, "package.json"), "utf8"),
 		);
-		if (installed.version !== version)
+		if (!Bun.semver.satisfies(installed.version, String(version)))
 			throw new Error(`Installed ${name} does not match snapshot pin ${version}`);
 	}
 	await run(

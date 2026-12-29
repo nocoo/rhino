@@ -12,12 +12,18 @@ const live = await fetch("https://rhino.hexly.ai/api/live", {
 	redirect: "manual",
 	signal: AbortSignal.timeout(10_000),
 });
-if (live.status !== 200 || live.headers.get("cache-control") !== "no-store") {
-	throw new Error("Production health must return uncached HTTP 200");
+if (
+	live.status !== 200 ||
+	live.headers.get("content-type")?.toLowerCase() !== "application/json; charset=utf-8" ||
+	live.headers.get("cache-control") !== "no-store" ||
+	live.headers.get("x-robots-tag") !== "noindex" ||
+	live.headers.get("x-content-type-options") !== "nosniff"
+) {
+	throw new Error("Production health must return uncached HTTP 200 with required headers");
 }
 assert.deepEqual(
 	await live.json(),
-	{ status: "ok", name: "rhino", version, revision },
+	{ status: "ok", name: "rhino", version, revision, checks: { db: "ok" } },
 	new Error("Production health must match the proven version and revision"),
 );
 

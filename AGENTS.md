@@ -20,7 +20,7 @@ Docs: [README](README.md) · [EN](docs/README.en.md) · [Docs](docs/README.md) �
 - Dev gateway switches Local/E2E/Prod; Prod proxies to Access Worker (not D1), leaks no tokens, rejects stale reqs.
 - Tests use `.cloudflare/tests/run-*` + `_test_marker` (never prod migrations); no remote bindings, CF creds, or daily-state resets.
 - Basalt + Lucide; 1 3D viewer, default pause, cleanup, WebGL fallback; 11 preview motions never set `instructionReady=true`.
-- `pipeline.yml` deploys on `main` (`deploy=true` on dispatch); Access skips `/api/live` (200/503), business routes need JWT.
+- `pipeline.yml` deploys on `main` (`deploy=true` on dispatch); Access skips `/api/live` (200/503), business routes need JWT. For `/api/live` and monitoring setup, use `system1-live`.
 
 ## Quality Exceptions
 

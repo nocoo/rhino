@@ -73,11 +73,20 @@ export async function exerciseApi(harness: ApiHarness): Promise<void> {
 			await pauseAfterSequentialL2Request();
 		}
 	}
-	const live = await call<{ status: string; name: string; version: string; revision: string }>(
-		"GET",
-		"/api/live",
-	);
-	assert.deepEqual(live, { status: "ok", name: "rhino", version, revision: "test" });
+	const live = await call<{
+		status: string;
+		name: string;
+		version: string;
+		revision: string;
+		checks: { db: string };
+	}>("GET", "/api/live");
+	assert.deepEqual(live, {
+		status: "ok",
+		name: "rhino",
+		version,
+		revision: "test",
+		checks: { db: "ok" },
+	});
 	assert.deepEqual(await call("GET", "/api/identity"), {
 		email: null,
 		name: null,

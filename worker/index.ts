@@ -2,7 +2,7 @@ import { version } from "../package.json";
 import { API_ROUTES, ApiError } from "../src/domain/contracts";
 import { authenticate } from "./auth";
 import type { WorkerEnv } from "./env";
-import { JSON_HEADERS, jsonError, jsonOk, logSafe, requireOrigin } from "./http";
+import { jsonError, jsonOk, logSafe, requireOrigin } from "./http";
 import { getIdentity } from "./routes/identity";
 import { deleteMeasurement, getMeasurements, putMeasurement } from "./routes/measurements";
 import { getPlans, previewPlans, putPlan } from "./routes/plans";
@@ -11,6 +11,68 @@ import { getProgress } from "./routes/progress";
 import { deleteSession, getSession, getSessions, putSession } from "./routes/sessions";
 
 const MUTATING = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+const LIVE_TIMEOUT_MS = 2_000;
+const LIVE_HEADERS = {
+	"Cache-Control": "no-store",
+	"Content-Type": "application/json; charset=utf-8",
+	"X-Content-Type-Options": "nosniff",
+	"X-Robots-Tag": "noindex",
+};
+
+// Limits handler wait time against a shared deadline; does not cancel in-flight D1 queries.
+async function withDeadline<T>(promise: Promise<T>, deadline: number): Promise<T> {
+	const remaining = deadline - Date.now();
+	if (remaining <= 0) {
+		throw new Error("live_timeout");
+	}
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	try {
+		return await Promise.race([
+			promise,
+			new Promise<never>((_, reject) => {
+				timer = setTimeout(() => reject(new Error("live_timeout")), remaining);
+			}),
+		]);
+	} finally {
+		if (timer !== undefined) {
+			clearTimeout(timer);
+		}
+	}
+}
+
+export async function handleLive(env: WorkerEnv, timeoutMs = LIVE_TIMEOUT_MS): Promise<Response> {
+	const deadline = Date.now() + timeoutMs;
+	const checks: Record<string, "ok" | "error"> = {};
+	let healthy = true;
+
+	if (!env.DB) {
+		checks.db = "error";
+		healthy = false;
+		console.error("live_check_missing_binding", "DB");
+	} else {
+		try {
+			const row = await withDeadline(
+				env.DB.prepare("SELECT 1 AS ok").first<{ ok: number }>(),
+				deadline,
+			);
+			if (row?.ok !== 1) {
+				throw new Error("unexpected_result");
+			}
+			checks.db = "ok";
+		} catch (error) {
+			checks.db = "error";
+			healthy = false;
+			console.error("live_check_db_failed", error instanceof Error ? error.message : String(error));
+		}
+	}
+
+	return Response.json(
+		healthy
+			? { status: "ok", name: "rhino", version, revision: env.DEPLOY_REVISION, checks }
+			: { status: "down", name: "rhino", version, checks },
+		{ status: healthy ? 200 : 503, headers: LIVE_HEADERS },
+	);
+}
 
 export default {
 	async fetch(request: Request, env: WorkerEnv): Promise<Response> {
@@ -28,13 +90,15 @@ export default {
 				url.pathname === "/api" || url.pathname.startsWith("/api/")
 					? await handleApi(request, env, url)
 					: await env.ASSETS.fetch(request);
-			logSafe({
-				requestId,
-				method: request.method,
-				route,
-				status: response.status,
-				ms: Date.now() - started,
-			});
+			if (!(url.pathname === "/api/live" && request.method === "GET")) {
+				logSafe({
+					requestId,
+					method: request.method,
+					route,
+					status: response.status,
+					ms: Date.now() - started,
+				});
+			}
 			return response;
 		} catch (error) {
 			const apiError =
@@ -62,18 +126,7 @@ export async function handleApi(
 	}
 	const path = url.pathname;
 	if (path === "/api/live" && request.method === "GET") {
-		try {
-			await env.DB.prepare("SELECT 1 FROM profile LIMIT 1").all();
-			return Response.json(
-				{ status: "ok", name: "rhino", version, revision: env.DEPLOY_REVISION },
-				{ headers: JSON_HEADERS },
-			);
-		} catch {
-			return Response.json(
-				{ status: "error", name: "rhino", version },
-				{ status: 503, headers: JSON_HEADERS },
-			);
-		}
+		return handleLive(env);
 	}
 	const identity = await authenticate(request, env);
 	if (MUTATING.has(request.method)) {
