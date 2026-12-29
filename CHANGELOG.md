@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.13 - 2026-12-29
+
+- Align `/api/live` with `system1-live`: switch D1 probe to `SELECT 1 AS ok` with a 2,000 ms deadline and explicit missing-binding `503` handling (`status: "down"`), add `X-Robots-Tag: noindex` and `X-Content-Type-Options: nosniff` headers, suppress `console.log` on `200` responses, and update deployment verification and unit/L2 tests.
+- Upgrade `@nocoo/basalt` to `^3.10.0` and normalize shell header, badges, and semantic tokens.
+
 ## v0.2.12 - 2026-12-20
 
 - Upgrade `@nocoo/basalt` to `3.7.0`, migrate mobile navigation from hand-rolled `Sheet` to `SidebarDrawer`, replace `PersistedSidebarProvider` with `<SidebarProvider storageKey="rhino:sidebar-collapsed">`, and adopt structured `SidebarItem` rows.
