@@ -432,7 +432,8 @@ test.describe.serial("mutating journal flows", () => {
 		await page.reload();
 		await navigate(page, "我的进展");
 		await expect(page.getByText("72.123", { exact: false }).first()).toBeVisible();
-		const response = await page.request.get("/api/sessions?from=2026-01-01&to=2026-12-31");
+		const today = localDateInTimeZone(new Date(), "Asia/Shanghai");
+		const response = await page.request.get(`/api/sessions?from=${today}&to=${today}`);
 		expect(response.ok()).toBe(true);
 		const result = await response.json();
 		expect(
