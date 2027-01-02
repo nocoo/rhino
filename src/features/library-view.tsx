@@ -1,4 +1,9 @@
 import { Badge, Button, LayerCard } from "@nocoo/basalt";
+import {
+	Collapsible,
+	CollapsibleContent,
+	CollapsibleTrigger,
+} from "@nocoo/basalt/components/collapsible";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { SectionRule } from "@nocoo/basalt/components/section-rule";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@nocoo/basalt/components/tabs";
@@ -75,13 +80,14 @@ function ExerciseVideo({ exerciseId }: { exerciseId: StrengthExerciseId }) {
 	const [loaded, setLoaded] = useState(false);
 	const reference = EXERCISE_VIDEO_REFERENCES[exerciseId];
 	return (
-		<LayerCard className="reference-video">
+		<LayerCard>
 			<LayerCard.Header>
 				<h2 className="card-title">真人动作参考 · {reference.title}</h2>
 			</LayerCard.Header>
 			<LayerCard.Body className="stack">
 				{loaded ? (
 					<iframe
+						className="reference-video-frame"
 						src={`https://www.youtube-nocookie.com/embed/${reference.youtubeId}?hl=zh-CN&cc_lang_pref=zh-Hans`}
 						title={`${reference.publisher}：${reference.sourceTitle}`}
 						allow="encrypted-media; picture-in-picture; fullscreen"
@@ -169,23 +175,29 @@ export function LibraryView({
 							<ExerciseVideo key={selected} exerciseId={selected} />
 						</TabsContent>
 					</Tabs>
-					<details className="phase-poster-details">
-						<summary className="field-hint">
-							<span className="section-label">
-								<Image size={14} /> 查看静态动作阶段（未审核示意）
-							</span>
-							<Badge tone="neutral">展开 / 收起</Badge>
-						</summary>
-						<div className="phase-poster-body">
-							<img
-								src={exercise.asset.posterPath}
-								alt={`${exerciseNames[selected]}的起始与中间阶段`}
-								width={680}
-								height={420}
-								loading="lazy"
-							/>
-						</div>
-					</details>
+					<Collapsible asChild>
+						<LayerCard>
+							<LayerCard.Header asChild>
+								<CollapsibleTrigger>
+									<span className="section-label">
+										<Image size={14} /> 查看静态动作阶段（未审核示意）
+									</span>
+								</CollapsibleTrigger>
+							</LayerCard.Header>
+							<CollapsibleContent unstyled>
+								<LayerCard.Body>
+									<img
+										className="phase-poster-img"
+										src={exercise.asset.posterPath}
+										alt={`${exerciseNames[selected]}的起始与中间阶段`}
+										width={680}
+										height={420}
+										loading="lazy"
+									/>
+								</LayerCard.Body>
+							</CollapsibleContent>
+						</LayerCard>
+					</Collapsible>
 					<LayerCard>
 						<LayerCard.Header className="workout-heading">
 							<div>

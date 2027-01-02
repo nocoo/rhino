@@ -62,7 +62,7 @@ function RecordAction({
 					className={destructive ? "record-delete" : undefined}
 					onClick={(event) => onClick(event.currentTarget)}
 				>
-					<Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+					<Icon size={16} aria-hidden="true" />
 				</Button>
 			</TooltipTrigger>
 			<TooltipContent>{label}</TooltipContent>
