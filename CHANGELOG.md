@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.14 - 2027-01-02
+
+- Upgrade `@nocoo/basalt` to `^3.10.5` (`3.10.5`) and polish 6-Zone compliance and mobile Safari immersion: configure light/dark `theme-color` (`#f2f2f2` / `#131313`) with multi-tag `useBrowserChrome` syncing, paint `html` with `--basalt-background`, replace root `height: 100%` lock with `min-height: 100%`, align `AppShell` (`layout="responsive"`, explicit `layout="workspace"` + `mobileSurface="edge-to-edge"` for immersive live workouts), drop manual `.island-wrap` so `ContentIsland` is a direct `AppMain` child, switch to CSS-first desktop sidebar and persistent `SidebarDrawer`, migrate phase-poster disclosure to Basalt `Collapsible`, remove redundant `LayerCard` slot overrides and inline Lucide `strokeWidth`, and harden narrow-viewport CSS grids and sticky bottom safe-area clearance.
+- Bump `cf` (`1.4.0`), `vite` (`8.4.6`), `@vitejs/plugin-react` (`6.4.0`), and `ws` (`8.23.4`), and use dynamic `Asia/Shanghai` dates in L3 journal session queries.
+
 ## v0.2.13 - 2026-12-29
 
 - Align `/api/live` with `system1-live`: switch D1 probe to `SELECT 1 AS ok` with a 2,000 ms deadline and explicit missing-binding `503` handling (`status: "down"`), add `X-Robots-Tag: noindex` and `X-Content-Type-Options: nosniff` headers, suppress `console.log` on `200` responses, and update deployment verification and unit/L2 tests.
