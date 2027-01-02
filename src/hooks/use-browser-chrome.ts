@@ -3,11 +3,14 @@ import { useEffect } from "react";
 export function useBrowserChrome() {
 	useEffect(() => {
 		const root = document.documentElement;
-		const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-		if (!meta) return;
-		const original = meta.content;
+		const metas = Array.from(
+			document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'),
+		);
+		if (!metas.length) return;
+		const originals = metas.map((meta) => [meta, meta.content] as const);
 		const update = () => {
-			meta.content = getComputedStyle(root).backgroundColor;
+			const color = getComputedStyle(root).backgroundColor;
+			for (const meta of metas) meta.content = color;
 		};
 		const observer = new MutationObserver(update);
 		observer.observe(root, { attributes: true, attributeFilter: ["class", "data-workout-tone"] });
@@ -17,7 +20,7 @@ export function useBrowserChrome() {
 		return () => {
 			observer.disconnect();
 			mobile.removeEventListener("change", update);
-			meta.content = original;
+			for (const [meta, original] of originals) meta.content = original;
 		};
 	}, []);
 }

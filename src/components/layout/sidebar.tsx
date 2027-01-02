@@ -93,7 +93,7 @@ function RhinoSidebarBody({ variant, activePage, onNavigate, onDismiss, identity
 						<SidebarItem
 							key={id}
 							active={activePage === id}
-							icon={<Icon strokeWidth={1.5} aria-hidden="true" />}
+							icon={<Icon aria-hidden="true" />}
 							label={label}
 							onClick={() => go(id)}
 						/>

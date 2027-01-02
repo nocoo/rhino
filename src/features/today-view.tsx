@@ -58,14 +58,16 @@ export function TodayView({
 			/>
 			{current && current.reviewMonth !== model.today.slice(0, 7) && (
 				<LayerCard outlined>
-					<LayerCard.Body className="card-footer">
-						<div className="coach-note">
-							<Sparkles size={17} />
-							<span>新的一月到了。复盘一下，保留有效的训练习惯。</span>
+					<LayerCard.Body>
+						<div className="card-footer">
+							<div className="coach-note">
+								<Sparkles size={17} />
+								<span>新的一月到了。复盘一下，保留有效的训练习惯。</span>
+							</div>
+							<Button variant="secondary" onClick={() => navigate("plans")}>
+								月度复盘
+							</Button>
 						</div>
-						<Button variant="secondary" onClick={() => navigate("plans")}>
-							月度复盘
-						</Button>
 					</LayerCard.Body>
 				</LayerCard>
 			)}
@@ -137,19 +139,21 @@ export function TodayView({
 					</Button>
 					{pending && (
 						<LayerCard outlined>
-							<LayerCard.Body className="card-footer">
-								<div>
-									<div className="callout-title-row">
-										<Badge tone="warning">
-											<Clock3 size={12} /> {pending.status === "active" ? "进行中" : "草稿"}
-										</Badge>
-										<strong className="callout-title">有一场训练等待继续</strong>
+							<LayerCard.Body>
+								<div className="card-footer">
+									<div>
+										<div className="callout-title-row">
+											<Badge tone="warning">
+												<Clock3 size={12} /> {pending.status === "active" ? "进行中" : "草稿"}
+											</Badge>
+											<strong className="callout-title">有一场训练等待继续</strong>
+										</div>
+										<p className="field-hint">{pending.localDate} · 已保存的训练草稿</p>
 									</div>
-									<p className="field-hint">{pending.localDate} · 已保存的训练草稿</p>
+									<Button variant="secondary" onClick={() => model.openSession(pending)}>
+										<Play size={14} /> 继续训练
+									</Button>
 								</div>
-								<Button variant="secondary" onClick={() => model.openSession(pending)}>
-									<Play size={14} /> 继续训练
-								</Button>
 							</LayerCard.Body>
 						</LayerCard>
 					)}

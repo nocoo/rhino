@@ -101,7 +101,7 @@ export function WorkoutSummary({
 				)}
 			</LayerCard.Body>
 			{onStart && (
-				<LayerCard.Footer className="card-footer">
+				<LayerCard.Footer className="justify-between">
 					<span className="field-hint">开始前可修改动作和组数</span>
 					<Button onClick={onStart} loading={busy}>
 						<Play size={14} /> 开始训练

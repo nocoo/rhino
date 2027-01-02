@@ -39,7 +39,7 @@ export function ProfileView({ model }: { model: RhinoModel }) {
 			/>
 			<div className="profile-layout">
 				<LayerCard>
-					<LayerCard.Header className="card-footer">
+					<LayerCard.Header>
 						<h2 className="card-title">
 							<ShieldCheck size={18} /> 个人档案
 						</h2>
@@ -200,7 +200,7 @@ export function ProfileView({ model }: { model: RhinoModel }) {
 					</LayerCard.Body>
 				</LayerCard>
 				<LayerCard>
-					<LayerCard.Header className="card-footer">
+					<LayerCard.Header>
 						<h2 className="card-title">
 							<Scale size={18} /> 记录身体数据
 						</h2>
@@ -261,7 +261,7 @@ export function ProfileView({ model }: { model: RhinoModel }) {
 				</LayerCard>
 			</div>
 			<LayerCard>
-				<LayerCard.Header className="card-footer">
+				<LayerCard.Header>
 					<h2 className="card-title">
 						<History size={17} /> 测量历史
 					</h2>

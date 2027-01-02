@@ -94,12 +94,12 @@ test("installed metadata uses approved icons and preserves online-only data acce
 		}, icon.src);
 		expect(dimensions).toBe(icon.sizes);
 	}
-	const color = await page.locator('meta[name="theme-color"]').getAttribute("content");
+	const themeMetas = page.locator('meta[name="theme-color"]');
+	await expect(themeMetas).toHaveCount(2);
+	const color = await themeMetas.first().getAttribute("content");
 	await page.getByRole("button", { name: "切换主题", exact: true }).click();
-	await expect(page.locator('meta[name="theme-color"]')).not.toHaveAttribute(
-		"content",
-		color ?? "",
-	);
+	await expect(themeMetas.first()).not.toHaveAttribute("content", color ?? "");
+	await expect(themeMetas.nth(1)).not.toHaveAttribute("content", color ?? "");
 	expect(
 		await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
 	).toBe(0);

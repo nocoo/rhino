@@ -58,7 +58,7 @@ export function PlansView({ model }: { model: RhinoModel }) {
 				}
 			/>
 			<LayerCard>
-				<LayerCard.Header className="card-footer">
+				<LayerCard.Header>
 					<h2 className="card-title">
 						<SlidersHorizontal size={17} /> 计划偏好
 					</h2>
@@ -193,7 +193,7 @@ export function PlansView({ model }: { model: RhinoModel }) {
 			)}
 			{!!model.plans.history.length && (
 				<LayerCard>
-					<LayerCard.Header className="card-footer">
+					<LayerCard.Header>
 						<h2 className="card-title">
 							<History size={17} /> 计划版本
 						</h2>

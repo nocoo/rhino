@@ -6,7 +6,6 @@ import { type ReactNode, useEffect, useId, useRef } from "react";
 
 import { type Page, pageLabels } from "../domain/routes";
 import { useBrowserChrome } from "../hooks/use-browser-chrome";
-import { useIsMobile } from "../hooks/use-mobile";
 import { EnvironmentSwitch } from "./environment-switch";
 import { MobileNavProvider, useMobileNav } from "./layout/mobile-nav-context";
 import { ACCESS_LOGOUT_URL, Sidebar } from "./layout/sidebar";
@@ -33,7 +32,6 @@ function FrameInner({
 	contentKey: string;
 }) {
 	useBrowserChrome();
-	const isMobile = useIsMobile();
 	const { mobileOpen, setMobileOpen } = useMobileNav();
 	const menuButton = useRef<HTMLButtonElement>(null);
 	const drawerId = useId();
@@ -49,7 +47,10 @@ function FrameInner({
 	};
 
 	return (
-		<AppShell className={`basalt-ui rhino-app${immersive ? " workout-immersive" : ""}`}>
+		<AppShell
+			layout={immersive ? "workspace" : "responsive"}
+			className={`basalt-ui rhino-app${immersive ? " workout-immersive" : ""}`}
+		>
 			<AppSkipLink
 				onClick={(event) => {
 					event.preventDefault();
@@ -59,7 +60,7 @@ function FrameInner({
 				跳到主要内容
 			</AppSkipLink>
 
-			{!isMobile && (
+			<div className="rhino-desktop-sidebar">
 				<SidebarProvider storageKey="rhino:sidebar-collapsed">
 					<Sidebar
 						ariaLabel="主导航侧栏"
@@ -68,46 +69,43 @@ function FrameInner({
 						identity={identity}
 					/>
 				</SidebarProvider>
-			)}
+			</div>
 
-			{isMobile && (
-				<SidebarDrawer
-					id={drawerId}
-					open={mobileOpen}
-					onOpenChange={setMobileOpen}
-					returnFocusRef={menuButton}
-					title="Rhino 导航"
-					description="切换训练、计划、动作和个人档案"
-				>
-					<Sidebar
-						ariaLabel="主导航抽屉"
-						variant="mobile"
-						activePage={page}
-						onNavigate={navigatePage}
-						onDismiss={() => setMobileOpen(false)}
-						identity={identity}
-					/>
-				</SidebarDrawer>
-			)}
+			<SidebarDrawer
+				id={drawerId}
+				open={mobileOpen}
+				onOpenChange={setMobileOpen}
+				returnFocusRef={menuButton}
+				title="Rhino 导航"
+				description="切换训练、计划、动作和个人档案"
+			>
+				<Sidebar
+					ariaLabel="主导航抽屉"
+					variant="mobile"
+					activePage={page}
+					onNavigate={navigatePage}
+					onDismiss={() => setMobileOpen(false)}
+					identity={identity}
+				/>
+			</SidebarDrawer>
 
 			<AppMain id="main-content">
 				<AppHeader
 					density="compact"
 					className="rhino-header"
 					leading={
-						isMobile ? (
-							<AppHeaderMenuButton
-								ref={menuButton}
-								label="打开导航"
-								aria-expanded={mobileOpen}
-								aria-haspopup="dialog"
-								aria-controls={drawerId}
-								onClick={() => {
-									menuButton.current?.focus();
-									setMobileOpen(true);
-								}}
-							/>
-						) : undefined
+						<AppHeaderMenuButton
+							ref={menuButton}
+							className="rhino-mobile-menu"
+							label="打开导航"
+							aria-expanded={mobileOpen}
+							aria-haspopup="dialog"
+							aria-controls={drawerId}
+							onClick={() => {
+								menuButton.current?.focus();
+								setMobileOpen(true);
+							}}
+						/>
 					}
 					breadcrumbs={headerBreadcrumbs}
 					breadcrumbsLabel="面包屑导航"
@@ -121,11 +119,13 @@ function FrameInner({
 						</>
 					}
 				/>
-				<div className="island-wrap">
-					<ContentIsland key={contentKey} className="rhino-island">
-						{children}
-					</ContentIsland>
-				</div>
+				<ContentIsland
+					key={contentKey}
+					mobileSurface={immersive ? "edge-to-edge" : "inset"}
+					className="rhino-island"
+				>
+					{children}
+				</ContentIsland>
 			</AppMain>
 		</AppShell>
 	);

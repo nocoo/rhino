@@ -214,7 +214,7 @@ export function SessionView({
 							</div>
 							<div className="current-heading">
 								<span className="eyebrow">
-									<PhaseIcon size={18} strokeWidth={1.5} aria-hidden="true" />
+									<PhaseIcon size={18} aria-hidden="true" />
 									{step?.kind === "strength"
 										? `${resting ? "下一组" : "力量训练"} · 第 ${step.set.setIndex} / ${step.exercise.workingSets.length} 组`
 										: step

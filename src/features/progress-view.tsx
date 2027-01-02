@@ -93,8 +93,8 @@ export function ProgressView({
 				/>
 			</StatGrid>
 			<div className="plan-grid">
-				<LayerCard className="chart-card">
-					<LayerCard.Header className="card-footer">
+				<LayerCard className="min-w-0">
+					<LayerCard.Header>
 						<h2 className="card-title">
 							<Scale size={17} /> 体重趋势
 						</h2>
@@ -120,8 +120,8 @@ export function ProgressView({
 						/>
 					)}
 				</LayerCard>
-				<LayerCard className="chart-card">
-					<LayerCard.Header className="card-footer">
+				<LayerCard className="min-w-0">
+					<LayerCard.Header>
 						<h2 className="card-title">
 							<TrendingUp size={17} /> BMI 趋势
 						</h2>
@@ -149,7 +149,7 @@ export function ProgressView({
 				</LayerCard>
 			</div>
 			<LayerCard>
-				<LayerCard.Header className="card-footer">
+				<LayerCard.Header>
 					<h2 className="card-title">
 						<Scale size={17} /> 原始测量数据
 					</h2>
@@ -185,7 +185,7 @@ export function ProgressView({
 				</LayerCard.Body>
 			</LayerCard>
 			<LayerCard>
-				<LayerCard.Header className="card-footer">
+				<LayerCard.Header>
 					<h2 className="card-title">
 						<Activity size={17} /> 训练记录
 					</h2>
